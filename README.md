@@ -22,6 +22,8 @@ Every workflow `SKILL.md` exposes an **Input and output contract** with required
 
 Skills provide reusable domain instructions, templates, quality gates, and references.
 
+- [`ui-ux-pro-max`](skills/ui-ux-pro-max/SKILL.md) — Searchable UI/UX design guidance with shared layout and card sizing rules, screenshot-led refinements, and rendered-app verification. Includes its search runtime and data; see [source and validation notes](skills/ui-ux-pro-max/references/distribution.md).
+
 - `brd-standard` — Create or audit decision-ready Business Requirements Documents.
 - `prd-standard` — Create or audit AI-ready Product Requirements Documents.
 - `srs-standard` — Create or audit Software Requirements Specifications.
