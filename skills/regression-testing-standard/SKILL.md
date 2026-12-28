@@ -1,21 +1,20 @@
 ---
 name: regression-testing-standard
-description: Select, execute, and review risk-based regression coverage across unit, integration, contract, UI, end-to-end, performance, and other existing suites from a verified change impact; use after change scope is known, not as a substitute for feature-specific test analysis.
+description: Select and verify risk-based regression suites against change impact and baseline evidence.
 ---
 
 # Regression Testing Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Base/target revisions, actual change impact, approved expectations and relevant suite inventory.
 - **Conditional inputs:** Representative data/environment and authorization for execution; original specialist/results evidence for review.
 - **Optional context:** Defect history and flake/coverage trends.
 - **Outputs:** Regression selection/report with inclusion/exclusion rationale, results, gaps and scoped verdict.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Evidence must cover affected risk at target conditions; preserve failures and unrun required checks.
-
 
 Use this skill to determine what existing behavior must be re-proven after code, configuration, schema, dependency, infrastructure, or contract changes.
 

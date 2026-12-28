@@ -1,23 +1,22 @@
 ---
 name: clean-code-standard
-description: Write, refactor, or review maintainable code across languages. Use for naming, functions, control flow, comments and API docs, object modeling, design-pattern selection, or SOLID review. Load only the guidance needed for the task.
+description: Write, refactor or review maintainable code, object models, SOLID, patterns and documentation.
 ---
 
 # Clean Code Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Mode, code/design scope, expected behavior/contracts and language/repository conventions.
 - **Conditional inputs:** Current code and verification baseline for changes/review; explicit exploratory assumptions when authoritative design inputs are absent.
 - **Optional context:** Alternative idioms/patterns.
 - **Outputs:** Scoped improvements or actionable findings, rationale and verification evidence.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Preserve behavior and seven-step readiness; separate correctness defects, maintainability risks and preferences.
 
-
-When used by a dedicated frontend design specialist, honor that agent's explicit skill boundary, including transitive references. Route other concerns as evidence or change requests through `frontend-design-agent`; do not load additional skills or take over another specialist's decisions. Standalone use retains the applicable routing below.
+Frontend specialists must honor their skill limits transitively. Route adjacent decisions via `frontend-design-agent`. Standalone routing follows below.
 
 Use this skill for code writing, refactoring, review, and focused object or module design. Prefer the simplest language-appropriate design that expresses the required behavior and preserves its contracts.
 
@@ -45,27 +44,24 @@ Use this skill for code writing, refactoring, review, and focused object or modu
 
 ## Reference routing
 
-At each step, read and apply only the file or section that answers the current question. Reuse guidance already read. Open another reference only for a separate requirement or finding. A step can have an outcome without opening any reference.
+Step 1 uses requirements, contracts, code and tests. Reuse guidance. Read a reference only when the step needs it.
 
-| Step | When guidance is needed | Read |
-|---|---|---|
-| 1. Behavior | Establish the source of truth and baseline | Use the requirements, contracts, code, and tests relevant to the task. |
-| 2. Responsibilities | Identity, values, invariants, state, ownership, lifecycle, or aggregates | [Object modeling](references/object-modeling/object-modeling.md) |
-| 2. Responsibilities | Assignment of responsibilities, cohesion, coupling, or object contracts | [Class responsibilities](references/object-modeling/class-responsibilities.md) |
-| 2. Responsibilities | Composition, delegation, interfaces, traits, or inheritance | [Composition and inheritance](references/object-modeling/composition-and-inheritance.md) |
-| 2. Responsibilities | Structural changes to an existing object model | [Object refactoring](references/object-modeling/refactoring-guide.md) |
-| 2. Responsibilities | Translating an object model into the target language | The relevant section of [object design language mapping](references/object-modeling/language-mapping.md) |
-| 3. SOLID | Concrete responsibility, extension, substitution, interface, or dependency concern | The relevant principle in the [SOLID catalog](references/solid/principle-catalog.md). Read [limitations](references/solid/limitations.md) when abstraction costs or false positives affect the decision. |
-| 3. SOLID | Applying a relevant principle in a specific ecosystem | The applicable guide for [Java/JVM](references/solid/java-jvm.md), [Python](references/solid/python.md), [JavaScript/TypeScript](references/solid/javascript-typescript.md), or [C#](references/solid/csharp.md). Use [SOLID language mapping](references/solid/language-mapping.md) for other languages or paradigm fit. |
-| 4. Pattern | Recurring construction, coupling, variation, state, or coordination problem | The applicable section of the [pattern catalog](references/patterns/pattern-catalog.md). Use [pattern language mapping](references/patterns/language-mapping.md) when the target language affects the choice. |
-| 5. Implementation | Names, vocabulary, units, or naming conventions | [Naming](references/naming.md) |
-| 5. Implementation | Functions, arguments, control flow, side effects, duplication, nullability, or resource lifecycle | [Functions and control flow](references/functions-and-control-flow.md) |
-| 6. Comments | Non-obvious intent, invariants, concurrency, security, algorithms, workarounds, or TODOs | The relevant section of [comment types](references/comments/comment-types.md) |
-| 6. Comments | Public contracts, docstrings, or generated API documentation | [API docs and docstrings](references/comments/api-docs-and-docstrings.md) |
-| 7. Verification | Broad code review or convergence check | [General review checklist](references/review-checklist.md) |
-| 7. Verification | Focused comment or documentation review | [Comment review checklist](references/comments/review-checklist.md) |
-
-For a docstring-only change, confirm the public contract in step 1, record steps 2 through 5 as `Not applicable` because the design and implementation are unaffected, load the docstring guidance in step 6, and verify it against the code in step 7 using the applicable documentation checks.
+| Decision | Read relevant sections |
+|---|---|
+| 2. Identity, lifecycle, invariants | [Object modeling](references/object-modeling/object-modeling.md) |
+| 2. Cohesion and contracts | [Class responsibilities](references/object-modeling/class-responsibilities.md) |
+| 2. Delegation or inheritance | [Composition and inheritance](references/object-modeling/composition-and-inheritance.md) |
+| 2. Structural changes | [Object refactoring](references/object-modeling/refactoring-guide.md) |
+| 2. Language mapping | [object design language mapping](references/object-modeling/language-mapping.md) |
+| 3. SOLID and abstraction costs | [SOLID catalog](references/solid/principle-catalog.md), [limitations](references/solid/limitations.md) |
+| 3. Matching ecosystem only | [Java/JVM](references/solid/java-jvm.md), [Python](references/solid/python.md), [JavaScript/TypeScript](references/solid/javascript-typescript.md), [C#](references/solid/csharp.md), [SOLID language mapping](references/solid/language-mapping.md) |
+| 4. Pattern and language fit | [pattern catalog](references/patterns/pattern-catalog.md), [pattern language mapping](references/patterns/language-mapping.md) |
+| 5. Naming | [Naming](references/naming.md) |
+| 5. Logic and resource safety | [Functions and control flow](references/functions-and-control-flow.md) |
+| 6. Intent and invariants | [comment types](references/comments/comment-types.md) |
+| 6. Public docs | [API docs and docstrings](references/comments/api-docs-and-docstrings.md) |
+| 7. Broad review | [General review checklist](references/review-checklist.md) |
+| 7. Documentation review | [Comment review checklist](references/comments/review-checklist.md) |
 
 Invoke `exception-error-standard` for material failure taxonomy, typed outcomes, translation, recovery, or error boundaries. Invoke `backend-layered-architecture-standard` for changes to backend module layering, dependencies, ports/adapters, or transaction ownership. Invoke `log-trace-standard` when the task concerns runtime events or spans.
 

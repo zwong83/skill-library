@@ -1,21 +1,20 @@
 ---
 name: system-analysis-standard
-description: Create or audit visual-first, implementation-oriented System Analysis documents with system-level and per-feature As-Is, problem, To-Be, state, data, and integration views while preserving the boundary between logical analysis and technical design.
+description: Define or review visual-first logical analysis of current and target processes, state, data and integrations.
 ---
 
 # Standard System Analysis
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Read required sources fully. Reconcile all approved obligations, exceptions and acceptance criteria with outputs, justified exclusions or gaps by source ID and version. Limit optional reads to the current decision.
 
 - **Required inputs:** Mode, identity and complete accepted requirements for new analysis; complete analysis for refinement/review.
 - **Conditional inputs:** Governing FRS or authorized testable equivalent for detailed features; current/change evidence and applicable quality/integration constraints.
 - **Optional context:** Research, screenshots and notation preferences unless decision-critical.
 - **Outputs:** Visual-first System Analysis, feature/diagram coverage, logical flows/data/states and traceable gaps.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply source/visual coverage gates; material unresolved logic or missing required views prevents design readiness.
-
 
 Use this skill when the user wants to create, refine, compare, or quality-check a System Analysis document. The output explains how the required system behavior is decomposed and allocated at a logical level so that technical design can begin from a consistent analysis baseline.
 

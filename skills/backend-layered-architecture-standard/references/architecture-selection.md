@@ -36,4 +36,6 @@ Record which model applies at which boundary. Do not use multiple labels for the
 
 ## Selection output
 
+After selecting the architecture, use [language profiles](language-profiles.md) only when concrete stack conventions affect the assignment. A profile maps the confirmed stack to the chosen responsibilities; it neither selects the stack nor changes the architecture automatically. A Spring, Rails or Laravel framework convention does not by itself justify additional layers or a migration.
+
 Document the selected model, affected module, requirements that decided the choice, and how the layers will be enforced. Record tradeoffs for plausible alternatives when they affected the decision.

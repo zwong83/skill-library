@@ -1,21 +1,20 @@
 ---
 name: system-e2e-testing-standard
-description: Design, implement, execute, or review traceable system and end-to-end tests for critical multi-component journeys in a representative deployed environment, including data, identities, async completion, observability, cleanup, and failure evidence; not for exhaustive lower-level coverage.
+description: Design or verify critical end-to-end journeys in representative deployed environments.
 ---
 
 # System and End-to-End Testing Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Approved critical journey/cases, actors/start/end states and system/component boundary.
 - **Conditional inputs:** Deployed versions/topology, identities/data/dependencies, observability/cleanup and authorization for execution; correlated evidence for review.
 - **Optional context:** Journey incidents and representative traffic examples.
 - **Outputs:** Authorized tests and journey report with authoritative effects, fidelity gaps and E2E verdict.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Required cross-component outcomes need evidence; UI success or an HTTP response alone cannot prove the journey.
-
 
 Use this skill when a business or operational outcome can be proven only through multiple deployed components, services, interfaces, data stores, or asynchronous stages working together.
 

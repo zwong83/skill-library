@@ -1,21 +1,20 @@
 ---
 name: log-trace-standard
-description: Design, implement, review, or troubleshoot structured application logs and distributed tracing. Use for event and span contracts, severity, audit logging, redaction, sinks and rotation, context propagation, sampling, and runtime instrumentation.
+description: Design, implement or troubleshoot structured logs, tracing, redaction, sampling and correlation.
 ---
 
 # Log and Trace Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Diagnostic/audit/operational questions, affected operations and telemetry/privacy requirements.
 - **Conditional inputs:** Existing events/spans/correlation/sinks and runtime evidence for diagnosis; code/target scope for changes.
 - **Optional context:** Incident examples and dashboard preferences.
 - **Outputs:** Event/span/correlation/handling rules, diagnostic changes or findings and verification.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Complete seven outcomes; telemetry must support the diagnostic claim without exposing restricted data.
-
 
 When used by `diagnostics-agent`, honor its explicit skill allowlist. Cross-skill routing outside that list becomes a request for evidence or a handoff through the backend coordinator, not permission to load another skill or its references. Standalone use retains the applicable routing below.
 
@@ -23,7 +22,7 @@ Identify the diagnostic, operational, or audit question. Logs record meaningful 
 
 ## Mandatory workflow
 
-**Complete steps 1 through 7 in order for every logging or tracing task.** Identify the task mode and scope first. Carry out each applicable step and record its outcome. For an existing system, confirm applicable decisions against the current contract and evidence. A focused task can make a step brief, but it still needs an outcome. Use `Not applicable` only when a step does not apply and record why. Mark a step `Blocked` when it lacks a required input or decision, and stop dependent work.
+**Complete steps 1 through 7 in order for every logging or tracing task.** Record mode, scope and each outcome. Verify reuse against current requirements, design, dependencies and evidence. Justify `Not applicable`. Mark missing inputs or decisions `Blocked` and stop dependent work.
 
 1. Identify the diagnostic, audit, or operational question. Select logging, tracing, or both based on the requirement.
 2. Confirm the applicable service boundaries, telemetry contract, runtime, libraries, collectors, and current evidence. Select the references that address the affected signal and requirement.
@@ -64,16 +63,14 @@ Include a brief numbered record of steps 1 through 7 with the outcome and eviden
 
 Start with the best matching reference. Add another only for a distinct requirement or finding. Use the runtime selector only when the implementation, transport, or deployed configuration affects the answer.
 
-| Decision or symptom | Start here |
+| Decision | Read relevant sections |
 |---|---|
-| Define event names, structured fields, business context, or required log attributes | [Event schema](references/event-schema.md) |
-| Choose severity or reduce noisy, repeated, or expensive log events | [Severity and noise](references/severity-and-noise.md) |
-| Route default, error, audit, security, or access logs and define rotation or retention | [Sink routing and files](references/sink-routing-and-files.md) |
-| Decide what may be logged, how to redact it, or how to protect audit records | [Security and privacy](references/security-and-privacy.md) |
-| Design span boundaries, names, attributes, lifecycle, error status, or exception reporting | [Span design](references/span-design.md) |
-| Fix missing context, orphan spans, async links, baggage, or log-to-trace correlation | [Context and correlation](references/context-and-correlation.md) |
-| Choose trace sampling, manage cardinality, or control tracing cost | [Sampling and cost](references/sampling-and-cost.md) |
-| Implement or troubleshoot a particular framework, transport, message style, sink, or deployment | [Runtime implementation selector](references/runtime-implementation.md). Choose the relevant row or language. |
-| Conduct a formal review | [Logging review](references/logging-review-checklist.md) or [tracing review](references/tracing-review-checklist.md), according to the affected signal. Use both for a review covering both signals. |
-
-For example, a file rotation issue starts with sink routing and files. Add the runtime rotation reference if the collector or filesystem setup affects the fix. A trace that stops at a queue starts with context and correlation, with messaging instrumentation examples only if needed.
+| Event fields | [Event schema](references/event-schema.md) |
+| Noise and levels | [Severity and noise](references/severity-and-noise.md) |
+| Files and rotation | [Sink routing and files](references/sink-routing-and-files.md) |
+| Sensitive data | [Security and privacy](references/security-and-privacy.md) |
+| Span boundaries | [Span design](references/span-design.md) |
+| Broken propagation | [Context and correlation](references/context-and-correlation.md) |
+| Cost | [Sampling and cost](references/sampling-and-cost.md) |
+| Runtime or sink details | [Runtime implementation selector](references/runtime-implementation.md) |
+| Formal review by affected signal | [Logging review](references/logging-review-checklist.md), [tracing review](references/tracing-review-checklist.md) |

@@ -1,23 +1,22 @@
 ---
 name: frontend-security-standard
-description: Design, implement, or review web-client security for untrusted content, XSS, CSRF, CSP, browser storage, sessions/tokens, third-party scripts, dependencies, clickjacking, redirects, uploads/downloads, source maps, and sensitive-data exposure; server authorization remains authoritative.
+description: Design and review browser security, trust boundaries, XSS, CSRF, storage and session controls.
 ---
 
 # Frontend Security Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Client assets/trust boundaries, identity/session context and approved security requirements.
 - **Conditional inputs:** Code, dependencies, storage and deployment configuration for affected controls; authorized scope for verification.
 - **Optional context:** Prior findings and threat examples.
 - **Outputs:** Client threat/control/ownership matrix, content/session/browser rules and verification evidence/gaps.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Preserve server authority and approved controls; unresolved enforcement/evidence remains explicit.
 
-
-When used by a dedicated frontend design specialist, honor that agent's explicit skill boundary, including transitive references. Route other concerns as evidence or change requests through `frontend-design-agent`; do not load additional skills or take over another specialist's decisions. Standalone use retains the applicable routing below.
+Frontend specialists must honor their skill limits transitively. Route adjacent decisions via `frontend-design-agent`. Standalone routing follows below.
 
 Use this skill for browser/client-specific controls within an approved security architecture and data classification.
 

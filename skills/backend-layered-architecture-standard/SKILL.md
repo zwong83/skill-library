@@ -1,21 +1,20 @@
 ---
 name: backend-layered-architecture-standard
-description: Select, design, implement, or review layering inside backend modules. Choose the model that fits the module's requirements and define layer responsibilities, allowed dependencies, contracts, mappings, adapters, and transaction ownership.
+description: Select, design or review backend feature modules, layers, ports, mappings and transaction ownership.
 ---
 
 # Backend Layered Architecture Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Mode, module/use-case scope, invariants, ownership and dependency constraints.
-- **Conditional inputs:** Current code for review/refactoring; framework/transaction/persistence context when material.
+- **Conditional inputs:** Current code for review/refactoring; confirmed language/framework/persistence versions and repository conventions when concrete stack mappings are needed. Consume approved stack decisions from languages-engine-standard or the supplied baseline; do not choose a stack through a profile.
 - **Optional context:** Alternative layering examples.
-- **Outputs:** Layer/module/dependency matrices, flows, enforcement and scoped findings/changes.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Outputs:** Layer/module/dependency matrices, flows, enforcement and scoped findings/changes; when a stack profile is used, include its concrete naming/package mapping, wiring, transaction ownership and justified omitted abstractions.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply eight-step readiness while preserving approved behavior and ownership.
-
 
 When used by `architecture-agent`, honor its explicit skill allowlist. Cross-skill routing outside that list becomes a request for evidence or a handoff through the backend coordinator, not permission to load another skill or its references. Standalone use retains the applicable routing below.
 
@@ -35,12 +34,12 @@ Use this skill for the internal structure of backend modules. Cover responsibili
 
 ## Mandatory workflow
 
-**Complete steps 1 through 8 in order for every backend module layering task.** Carry out each applicable step and record its outcome. For an existing module, confirm applicable decisions against its approved design and current dependencies. A focused task can make a step brief. Record a reason for any `Not applicable` step. If a required input or decision is missing, mark the affected step `Blocked` and stop dependent work.
+**Complete steps 1 through 8 in order for every backend module layering task.** Record mode, scope and each outcome. Verify reuse against current requirements, design, dependencies and evidence. Justify `Not applicable`. Mark missing inputs or decisions `Blocked` and stop dependent work.
 
 1. Classify the task as System Design, SDD/implementation design, refactoring, or review. Identify the affected backend modules and the decision being made.
 2. Identify module use cases, business invariants, data ownership, integration boundaries, and requirements for change isolation and testability.
 3. **Select or confirm the best-fit layering for each affected module.** Use [architecture selection](references/architecture-selection.md) to compare plausible single-model and hybrid designs against the module's hard requirements and tradeoffs. Choose the simplest option that satisfies them and record the evidence. Select a hybrid when distinct requirements justify combining models at different boundaries. Record the requirement, responsibility, and allowed dependencies at each boundary. An approved model may be retained only when it still fits the current requirements. If it no longer fits, record the better option and take the change through the owning design decision before implementing it. Mark this step `Blocked` if a missing requirement prevents a defensible choice.
-4. Define each selected layer/module's purpose, owned decisions, public contracts, models, allowed dependencies, forbidden dependencies, transaction/failure ownership, and mapping boundaries.
+4. Define each selected layer/module's purpose, owned decisions, public contracts, models, allowed dependencies, forbidden dependencies, transaction/failure ownership, and mapping boundaries. When concrete stack guidance is needed, use the [language-profile selector](references/language-profiles.md) to map these responsibilities to the confirmed language/framework. Apply only the matching profile; preserve the selected architecture and existing conventions rather than importing another language's class or folder pattern.
 5. Place external systems and security mechanisms behind adapters where substitution, isolation, testing, policy protection, or approved platform integration justifies the boundary.
 6. Trace representative commands, queries, events, failures, and transactions across the layers.
 7. Define composition root, dependency injection/wiring, testing seams, and automated dependency checks where practical.
@@ -54,18 +53,19 @@ Claim completion only after all eight steps have a recorded outcome. A blocked a
 
 ## Reference routing
 
-Start step 3 with [architecture selection](references/architecture-selection.md). Open a candidate reference during selection only to verify a capability that affects the choice. Once the model is selected or confirmed, load the reference that answers the current requirement. Add another only for a distinct requirement or finding. A hybrid loads only the references for the boundaries it actually combines.
+Start step 3 with [architecture selection](references/architecture-selection.md). Verify only decision-critical capabilities. For hybrids use only the combined boundaries.
 
-| Requirement | Reference |
+| Decision | Read relevant sections |
 |---|---|
-| Controller, service, and repository responsibilities in a straightforward module | [Traditional layering and MVC](references/mvc-layered.md) |
-| Rich domain rules, invariants, or state transitions within a module | [DDD layering](references/ddd-layered.md) |
-| Ports and adapters, framework independence, or external dependency isolation | [Clean and Hexagonal layering](references/clean-hexagonal.md) |
-| Feature ownership, public module contracts, or cross-module dependencies | [Feature modules](references/feature-modular.md) |
-| A specific import, mapping, transaction, failure, security placement, or enforcement question | [Dependency and boundary rules](references/dependency-and-boundary-rules.md). Read the relevant section. |
-| Workflow step 8 | [Review checklist](references/review-checklist.md). Apply items within scope. |
+| Controller and service | [Traditional layering and MVC](references/mvc-layered.md) |
+| Invariants and transitions | [DDD layering](references/ddd-layered.md) |
+| Ports and adapters | [Clean and Hexagonal layering](references/clean-hexagonal.md) |
+| Feature ownership | [Feature modules](references/feature-modular.md) |
+| Concrete wiring, matching stack only | [Language profiles](references/language-profiles.md) |
+| Imports, mappings or enforcement | [Dependency and boundary rules](references/dependency-and-boundary-rules.md) |
+| Step 8 review | [Review checklist](references/review-checklist.md) |
 
-For example, an import cycle between existing feature modules starts with feature modules. Add dependency rules if the fix needs a specific enforcement mechanism. Use `software-security-standard` only when a material security control needs more than assigning it an owner and a layer.
+Use `software-security-standard` only when a material security control needs more than assigning it an owner and a layer.
 
 ## SD and SDD boundary
 

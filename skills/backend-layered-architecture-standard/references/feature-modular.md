@@ -35,3 +35,5 @@ health-check/
 - Moving from modular monolith to services changes deployment and distributed-system semantics; folder separation alone does not make a service boundary.
 
 Feature-modular organization is often preferable to one global `controllers/services/repositories` tree because it localizes change and ownership. Do not duplicate infrastructure clients or cross-cutting policies independently in every feature when a governed adapter/platform boundary is appropriate.
+
+Use [language profiles](language-profiles.md) to express these responsibilities idiomatically for the confirmed stack. Example folders are illustrative: retain framework autoloading, package visibility and project conventions, and enforce feature contracts rather than assuming folders provide isolation.

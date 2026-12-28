@@ -1,21 +1,20 @@
 ---
 name: authorization-standard
-description: Design, implement or review permission policies and enforcement for authenticated or explicitly anonymous actors, including roles, attributes, relationships, tenant/object/field access and policy lifecycle.
+description: Design or review access policy, resource permissions, tenant isolation and server enforcement.
 ---
 
 # Authorization Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Approved actions/resources, actors, policy, ownership and tenant boundaries.
 - **Conditional inputs:** Identity attributes, existing enforcement, policy lifecycle and API/data constraints when affected.
 - **Optional context:** Alternative policy models and denial incidents.
 - **Outputs:** Permission/enforcement matrices, consistency/lifecycle rules, denial semantics and verification.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Resolve seven-step outcomes without broadening approved permissions.
-
 
 Determine whether a trusted actor may perform a specific action on a resource in its current context. Consume the authentication principal contract; possession of a valid session or JWT does not grant every operation.
 
@@ -29,7 +28,7 @@ Determine whether a trusted actor may perform a specific action on a resource in
 
 ## Mandatory workflow
 
-**Complete steps 1 through 7 in order for every authorization task.** Record the task mode, scope and an outcome for each step. Confirm existing rules against approved behavior and evidence. A focused task may shorten a step but must retain its outcome. Mark `Not Applicable` only with a reason. Mark missing required decisions `Blocked`, identify the owner/next action and stop dependent work; report dependent steps as `Pending`. Revisit affected steps after policy, contract or data-ownership changes.
+**Complete steps 1 through 7 in order for every authorization task.** Record mode, scope and each outcome. Confirm reuse against current clients, policy, contract, ownership and evidence. Justify `Not Applicable`. Mark missing inputs or decisions `Blocked` with owner/action. Stop dependent work as `Pending`. Recheck after baseline changes.
 
 1. **Establish the policy baseline.** Identify approved actions, resources, human/workload/anonymous actors, trusted principal attributes, ownership and tenant boundaries. Record administrative/delegated operations, state constraints and governing requirement/operation IDs. Separate unresolved business policy from implementation choices.
 2. **Select the permission model.** Assess role-based, attribute-based, ownership/relationship-based or combined rules against actual requirements. Prefer the simplest model that expresses them correctly; do not assume roles alone cover object ownership or tenant scope. Name the policy owner and authoritative sources for each attribute/relationship.

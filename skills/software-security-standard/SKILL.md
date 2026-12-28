@@ -1,21 +1,20 @@
 ---
 name: software-security-standard
-description: Identify, design, implement, or review risk-based software security controls across System Analysis, System Design, SDD, code, and verification, including threat modeling, authentication, authorization, tenant isolation, cryptography, key and secret management, input/output safety, audit, privacy, supply-chain security, and security evidence.
+description: Analyze threats and design or review software security controls, data protection and trust boundaries.
 ---
 
 # Software Security Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Lifecycle mode, assets/actors/trust boundaries and governing requirements/security context.
 - **Conditional inputs:** Applicable policy/privacy, identity, architecture, code or runtime evidence for the selected controls and stage.
 - **Optional context:** Threat examples, prior incidents and alternative controls.
 - **Outputs:** Threat/control/ownership and verification matrices, security decisions/findings, risks and traceability.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply input/readiness gates without inventing policy or treating design as verification.
-
 
 Use this skill to make software security explicit, owned, testable, and traceable throughout the delivery lifecycle. Apply controls according to assets, threats, data sensitivity, trust boundaries, approved policy, and risk; do not add security theater or invent compliance requirements.
 

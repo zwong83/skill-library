@@ -1,21 +1,20 @@
 ---
 name: cache-standard
-description: Choose the cache technology that best fits a requirement, then select a compatible pattern. Design, implement, review, or troubleshoot in-process, Redis, Memcached, browser, and CDN caching using references for the selected technology and pattern.
+description: Select, implement or troubleshoot cache layers, placement, keys, invalidation and consistency.
 ---
 
 # Cache Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Mode, workload, source/target SLOs, sharing, staleness and failure/privacy constraints.
 - **Conditional inputs:** Existing topology/configuration/evidence for review or diagnosis; affected client/datastore context and authorization for changes.
 - **Optional context:** Candidate technologies and prior measurements.
 - **Outputs:** Cache necessity/technology/pattern decision, key/TTL/consistency design or scoped changes/findings.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply seven-step readiness; missing decision-critical evidence blocks dependent work.
-
 
 When used by `middleware-engineering-agent`, honor its explicit skill allowlist. Cross-skill routing outside that list becomes a request for evidence or a handoff through the backend coordinator, not permission to load another skill or its references. Standalone use retains the applicable routing below.
 
@@ -35,7 +34,7 @@ Use this skill to treat caching as an explicit consistency and failure design. A
 
 ## Mandatory workflow
 
-**Complete steps 1 through 7 in order for every cache task.** Identify the task mode and scope first. Apply every relevant step to the work itself and record its outcome. For an existing cache, confirm applicable decisions against the current contract and evidence. A focused task can make a step brief, but it still needs an outcome. Mark a step `Not applicable` only when it genuinely does not apply, and give the reason. If a required input or decision is missing, mark the step `Blocked` and stop work that depends on it.
+**Complete steps 1 through 7 in order for every cache task.** Record mode, scope and each outcome. Verify reuse against current requirements, design, dependencies and evidence. Justify `Not applicable`. Mark missing inputs or decisions `Blocked` and stop dependent work.
 
 For troubleshooting, inspect cache and client versions, eviction policy, access distribution, value sizes, and fallback load as applicable. Use hit rate, evictions, payload size, and source latency to distinguish invalidation faults from capacity or expiry problems.
 
@@ -55,26 +54,24 @@ Claim completion only after every workflow step has a recorded outcome. A blocke
 
 ## Choose references for the task
 
-When the technology is undecided, start with [technology selection](references/patterns-and-placement.md#choose-the-cache-technology). Compare only candidates that could meet the requirements and open their technology references only if a capability needs confirmation. Once selected, read the technology reference or the pattern reference that resolves the current task. Use the matching row or section below. Add another reference only when it answers a separate requirement raised by the selected technology or pattern. When investigating a cache hierarchy, identify where the response was served or became stale before reading other layers.
+For undecided stacks, start with [technology selection](references/patterns-and-placement.md#choose-the-cache-technology). Verify viable candidates only. Locate the serving or stale layer first. For Redis incidents start with operations. For coordination identify the protected resource and failure contract.
 
-| Cache layer | Requirement or symptom | Start here |
-|---|---|---|
-| In-process | Per-instance state, memory limits, expiry, concurrent loads, or invalidation across instances | [In-process caching](references/in-process.md) |
-| Browser | HTTP cache directives, validators, versioned assets, personalized responses, or a service worker returning stale content | [Browser caching](references/browser.md) |
-| CDN | Edge eligibility, cache key or response variants, origin load, edge TTL, purge, or shared-cache data exposure | [CDN caching](references/cdn.md) |
-| Redis | Data types, command semantics, key expiry, eviction, client tracking, topology, or recovery | [Redis mechanism selector](references/redis.md). Use the relevant linked reference. For a latency or memory incident, start directly with [Redis operations](references/redis-operations.md). |
-| Memcached | Memcached expiry, eviction, memory, hit rate, or connection behavior | [Memcached](references/memcached.md) |
-
-| General requirement | Start here |
+| Decision | Read relevant sections |
 |---|---|
-| Whether to cache, where to place it, or which read/write pattern fits | [Patterns and placement](references/patterns-and-placement.md) |
-| Key or value format, TTL, refresh, or invalidation contract | [Keys, TTL, and consistency](references/keys-ttl-and-consistency.md) |
-| Stale reads after writes, concurrent refill, or failed invalidation | [Cache consistency](references/cache-consistency.md). Add the key and TTL reference if the contract itself changes. |
-| Stampede, penetration, mass expiry, hot keys, fallback, data protection, or capacity | [Resilience, security, and operations](references/resilience-security-and-operations.md) |
-| Refill lock, Redis lease, fencing, or cache-backed duplicate suppression | Read the applicable section of [coordination and idempotency](references/coordination-and-idempotency.md). For a focused coordination decision, start here and establish the protected resource and failure contract. |
-| Formal design, implementation, or readiness review | [Review checklist](references/review-checklist.md). Assess items relevant to the review scope. |
+| Local memory/expiry | [In-process caching](references/in-process.md) |
+| HTTP freshness or stale assets | [Browser caching](references/browser.md) |
+| Edge variants or purge | [CDN caching](references/cdn.md) |
+| Redis behavior or latency/memory incident | [Redis mechanism selector](references/redis.md), [Redis operations](references/redis-operations.md) |
+| Memcached | [Memcached](references/memcached.md) |
 
-A JVM cache growing without bound starts with the in-process memory section. A browser reusing old JavaScript starts with browser freshness and validation. A CDN serving the wrong language starts with CDN keys and variants. If an edge purge succeeded but a browser still serves old content, move to the browser reference after confirming the edge response is current.
+| Decision | Read relevant sections |
+|---|---|
+| Placement or pattern | [Patterns and placement](references/patterns-and-placement.md) |
+| Keys, TTL, invalidation | [Keys, TTL, and consistency](references/keys-ttl-and-consistency.md) |
+| Stale reads, races or failed invalidation | [Cache consistency](references/cache-consistency.md) |
+| Hot keys, stampedes, protection or capacity | [Resilience, security, and operations](references/resilience-security-and-operations.md) |
+| Lease, fencing, refill or deduplication | [coordination and idempotency](references/coordination-and-idempotency.md) |
+| Formal review | [Review checklist](references/review-checklist.md) |
 
 ## SD and SDD boundary
 

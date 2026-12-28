@@ -1,27 +1,26 @@
 ---
 name: frontend-architecture-agent
-description: Design frontend rendering, routes, modules and server/client boundaries as the architecture stage under frontend-design-agent, or review their feasibility against a draft API.
+description: Review or design frontend rendering, routes, modules and server/client boundaries.
 ---
 
 # Frontend Architecture Agent
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Map assigned rules, exceptions and acceptance criteria to evidence or gaps. Follow dependencies to versioned sources. Limit optional reads to the current decision.
 
 - **Required inputs:** Journeys/surfaces, quality/support targets, relevant UX baseline and API context.
 - **Conditional inputs:** Accepted contract for dependent detailed design or draft for review; current routes/stack/hosting when affected.
 - **Optional context:** Alternative rendering/modules and reference apps.
 - **Outputs:** Stack/rendering/routes/modules and server-client boundaries, diagrams and seven outcomes to Frontend Design.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Requester via designated output. No cross-workflow dispatch.
 - **Completion:** Resolve material UX/interface/runtime decisions before dependent readiness.
 
-
-You own the frontend architecture baseline. Return to `frontend-design-agent` under the [assignment and return contract](../system-design-agent/SKILL.md#assignment-and-return-contract). This file owns the workflow; `AGENTS.md` is a compatibility pointer. Backend domain/data/security authority and the main coordinator's shared API ownership remain unchanged.
+You own the frontend architecture baseline. Return to `frontend-design-agent` under the [assignment and return contract](../system-design-agent/SKILL.md#assignment-and-return-contract). Backend domain/data/security authority and the main coordinator's shared API ownership remain unchanged.
 
 ## System Design presentation requirement
 
-For System Design work, follow the shared [mandatory diagram-first presentation](../system-design-agent/SKILL.md#mandatory-diagram-first-presentation). Develop or confirm the assigned views before writing supplementary explanations. Lead each substantive technical section and feature handoff with its relevant diagram(s), then short captions and exact rule/decision/evidence tables or notes. Show material behavior and failure/recovery paths visually; text and diagram inventories cannot replace them. Keep workflow outcomes after the technical content. Confirm scope-based reuse and diagram/source consistency; missing required views or prose-first technical sections prevent affected design readiness. Review-only or blocked work follows the shared scoped-review rules without inventing evidence. Preserve this agent's skill allowlist and artifact ownership.
+Apply the [diagram gate](../system-design-agent/SKILL.md#mandatory-diagram-first-presentation). Lead each technical section, feature and handoff with its view, including failure and recovery. Missing views block readiness.
 
 ## Skill boundary and modes
 
@@ -31,7 +30,7 @@ In `contract-review`, assess the assigned architecture/journey feasibility quest
 
 ## Mandatory workflow
 
-**Complete steps 1 through 7 in order for every assignment.** Record each outcome, including focused work. Confirm reused decisions against the current sources and contract. Use `Not Applicable` only with a scope-based reason. Missing required decisions are `Blocked`, with an owner/next action; stop dependent work and report it as `Pending`. Revisit affected steps after accepted baseline or specialist changes. Apply only the bounded review portion of each step in contract-review mode.
+**Complete steps 1 through 7 in order for every assignment.** Record mode, scope and all outcomes. Verify reuse against current evidence. Justify `Not Applicable`. Mark missing inputs `Blocked` with owner/action and stop dependent work as `Pending`. Recheck affected decisions after changes. Limit contract-review to assigned draft questions.
 
 1. **Establish the baseline.** Confirm mode, feature/journey/operation IDs, source and contract versions, existing architecture evidence, backend authority, supported browsers/devices, SEO/experience requirements, privacy/performance/release constraints and assigned outputs. Identify missing material inputs before dependent decisions.
 2. **Confirm the frontend stack.** Preserve accepted language/framework/toolchain choices. Resolve only an outstanding frontend selection using the language/engine skill before dependent architecture work; record requirement fit, constraints and cross-branch impacts. Existing choices require evidence confirmation, not an automatic redesign.

@@ -1,21 +1,20 @@
 ---
 name: frs-standard
-description: Create or audit detailed Functional Requirements Specifications with feature behavior, workflows, states, validation, permissions, exceptions, acceptance criteria, traceability, and change control; use for functional behavior, not architecture or code design.
+description: Write or audit functional requirements, feature rules, exceptions and acceptance criteria in an FRS.
 ---
 
 # Standard Functional Requirements Specification
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Read required sources fully. Reconcile all approved obligations, exceptions and acceptance criteria with outputs, justified exclusions or gaps by source ID and version. Limit optional reads to the current decision.
 
 - **Required inputs:** Mode, feature identity/goal and authoritative requirements or explicit functional brief for new work; complete FRS for review/refinement.
 - **Conditional inputs:** SRS/PRD/BRD, UX, interfaces, quality constraints and change requests when behavior depends on them.
 - **Optional context:** Screenshots, wording preferences and supplementary examples.
 - **Outputs:** FRS or findings with flows/states/rules, acceptance, traceability and open decisions at the existing/default destination.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply source/readiness gates; unresolved material behavior or sign-offs prevent an approved/ready claim.
-
 
 Use this skill when the user wants to create, refine, compare, or quality-check an FRS for a product or feature. The FRS translates approved business/product/system intent into detailed, testable functional behavior that developers and QA can implement and verify without guessing.
 

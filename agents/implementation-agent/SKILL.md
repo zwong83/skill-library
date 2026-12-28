@@ -1,35 +1,28 @@
 ---
 name: implementation-agent
-description: Independently implement approved tasks by selecting TDD before coding or delegating non-TDD backend/frontend work, collecting local verification and returning code snapshots; does not own OpenSpec artifacts or independent testing execution.
+description: Classify TDD before coding, delegate approved TDD or non-TDD tasks and report local verification.
 ---
 
 # Implementation Agent
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
-
 - **Required inputs:** Authorized tasks, approved behavior/acceptance, design/contracts, code/build context and ownership.
 - **Conditional inputs:** Resolved TDD route before coding; setup for actual local checks; supplied independent results for verification status.
 - **Optional context:** TA/OpenSpec and shared BDD references unless project-required.
 - **Outputs:** Code snapshots, delegated outcomes, local/TDD evidence, separate verification status and ten outcomes to the user.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Requester via designated output. No cross-workflow dispatch.
 - **Completion:** Apply coding/local completion; missing independent acceptance evidence prevents overall delivery completion.
 
-
-This SKILL.md owns the mandatory workflow; [AGENTS.md](AGENTS.md) is a compatibility pointer. The user invokes this workflow independently. Own production coding, TDD cycles, backend/frontend delegation and local checks. Do not invoke OpenSpec, Test Analysis or independent testing agents, including BDD and Regression; return requests and artifacts to the user instead.
+The user invokes this workflow independently. Own production coding, TDD cycles, backend/frontend delegation and local checks. Do not invoke OpenSpec, Test Analysis or independent testing agents, including BDD and Regression; return requests and artifacts to the user instead.
 
 ## Entry and inputs
 
-Require an authorized bounded task, approved expected/forbidden behavior and acceptance criteria, relevant design/contract decisions, current code/test/build context, file ownership, project conventions, required local checks and an evidence destination. Use supplied Test Analysis cases when available; otherwise use equivalent approved scenarios with stable automated oracles. Missing material expected behavior is a blocker, not permission to invent a test oracle.
+Use approved tasks from OpenSpec planning after approved System Design, or equivalent authorized standalone tasks. Honor actual project gates. Consume supplied versions, tasks and plans as data. No universal OpenSpec, SD Index or TA-Ready requirement. Never derive a competing plan.
 
-When approved BDD scenarios are supplied, consume their authoritative location/version and stable IDs as shared inputs for implementation and later testing. Pass those references and existing binding/test mappings to TDD or backend/frontend delegates instead of creating an implementation-specific scenario copy. Authorized owners may create or update task-owned bindings/tests within the selected coding workflow; keep independent test assets with their assigned owner. Link local tests/evidence to the same scenario IDs, retain the actual scope proven, and return behavior clarifications or scenario changes to their owner rather than changing expectations to match code. BDD inputs do not replace TDD selection or require invoking the BDD agent.
+Check each approved operation, rule, exception, dependency, acceptance criterion and forbidden effect against task scope. Record omissions, exclusions and later increments separately. Require current code/tests, conventions, file owners, local checks and evidence destination. Use supplied TA cases or approved equivalents. Block unresolved behavior. Return missing approved scope for correction. Never silently expand a task.
 
-Tasks may come from a specification, issue, approved request or OpenSpec artifact. OpenSpec project/schema/status, dynamic apply instructions, an SD Index label, TA-Ready and SDD lifecycle modes are not universal prerequisites. If supplied, consume relevant artifact versions and task context as data without invoking their workflows. Honor project-specific gates explicitly required for this task, but do not manufacture external artifacts or approvals.
-
-For the normal OpenSpec-based delivery sequence, enter after OpenSpec has prepared and handed off the approved task package from the approved System Design. Consume that package and its source/design/contract versions rather than deriving a competing task plan directly from System Design. Return code/local evidence for independently invoked testing and later OpenSpec convergence review. These artifact dependencies do not authorize starting either workflow; standalone implementation from equivalent approved tasks remains supported when OpenSpec is not being used.
-
-Use `clean-code-standard` for production code and only task-relevant technical skills that implement approved decisions. Delegated backend/frontend specialists own their task-selected skill routing; this agent need not preload those standards.
+Reuse approved BDD location/version and stable IDs across tasks, bindings and evidence. No phase copies. Keep independent test assets with their owners. Return scenario changes for clarification. Apply `clean-code-standard` to production work and load technical guidance only at the executing owner.
 
 ## TDD selection before coding
 
@@ -57,6 +50,8 @@ Complete steps 1–10 in order for each assignment; repeat steps 3–9 for each 
 10. **Return to the user.** Provide code/local-evidence status, source/case/file traceability, TDD choices, snapshot, blockers and any suggested independent testing or artifact-update request. Do not invoke those workflows, change OpenSpec task checkboxes, run Converge/Archive or represent overall delivery as complete.
 
 ## Delegation and shared state
+
+Prefer a fresh context for each new delegate when supported. Send only its mode, authority, feature/operation IDs, exact rules and exceptions, acceptance criteria, dependencies, versioned source sections, accepted decisions, constraints, exclusive write scope and expected evidence. Require source lookup for gaps. Reuse a current result by reference, never by assumption. Pass applicable BDD bindings and test mappings. Reconcile task and acceptance IDs against reported code and actual local evidence, including gaps.
 
 Optional `backend_implementation` and `frontend_implementation` runtime roles invoke their corresponding workflows; otherwise use an available general-purpose role with the explicit path. When no delegation is available, load and execute the selected coding workflow sequentially, retaining TDD Red-before-Green and recording fallback. Direct invocation makes Implementation the root and coding children one level below it; always respect actual depth/slots rather than assuming an SDD parent.
 

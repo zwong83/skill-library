@@ -1,35 +1,32 @@
 ---
 name: api-design-standard
-description: Define and review shared backend/frontend OpenAPI contracts, and design or implement stable HTTP, gRPC, GraphQL and internal service APIs with explicit semantics, compatibility and verification.
+description: Select protocols and define, implement or review API contracts, OpenAPI, compatibility and error semantics.
 ---
 
 # API Design Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Mode, consumers/use cases, ownership and interface requirements.
 - **Conditional inputs:** Existing contract/compatibility policy for evolution; security, traffic and latency constraints when relevant.
 - **Optional context:** Consumer examples and alternative proposals.
 - **Outputs:** Versioned contract/design or findings, operation/schema/error/security decisions and validation evidence.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply eight-step readiness; recommendations and planned checks are not approval or execution.
-
 
 Use this skill when an API is introduced, changed, reviewed, or implemented. Produce a contract that callers and providers can evolve independently without guessing.
 
 ## System Design coordinator mode
 
-When invoked by `system-design-agent`, this skill and its own references are the coordinator's only additional skill dependency. Apply the API workflow here without invoking any other skills, including through reference routing. Route unresolved security, data, internal errors, resilience, logging, messaging or verification concerns to the relevant backend/frontend branch as questions with operation/decision IDs; consume returned evidence. Outside this coordinator mode, the specialized skill routing below remains available when applicable.
+For `system-design-agent`, use only this standard and its own references, including transitive routing. Request security, data, errors, resilience, logs, messaging and verification evidence through branches by operation/decision ID. Other modes retain normal routing.
 
-The main coordinator authors and versions the shared HTTP contract using OpenAPI YAML/JSON. Swagger-compatible tooling may render or validate it; the machine-readable contract remains authoritative. Confirm the declared OpenAPI version and use matching installed validation tooling where available. Verify references, operation IDs, request/response/error schemas, parameters, field presence/nullability/constraints, security declarations and examples. Report exact checks and limitations; do not claim tooling ran when it did not.
+Confirm approved journeys and domain ownership. Confirm accepted HTTP in step 2 unless requirements change. Keep non-HTTP schemas and obtain branch feasibility and compatibility evidence. Only the main coordinator authors and versions shared OpenAPI YAML/JSON. Check declared version, references, operation IDs, schemas including errors, parameters, field presence/nullability/constraints, security and examples with matching Swagger-compatible tools where available. Record actual checks and limits.
 
-Confirm domain ownership and approved journeys before choosing operations. Where HTTP/OpenAPI is already the requested or accepted boundary, confirm that choice in workflow step 2 instead of reopening protocol selection without a material requirement. Preserve existing non-HTTP schemas rather than inventing equivalent OpenAPI operations; ask the relevant branch for their feasibility and compatibility evidence.
+Reconcile every approved action, permission, input, result, effect and recovery path independently of syntax. Preserve server enforcement. Record business semantics, authorization outcomes, concurrency/idempotency, limits, compatibility and verification in Integration SD by schema/operation ID.
 
-Compare the operation catalogue against each approved action, permission, input, result, state effect and failure/recovery path. Schema validity is distinct from journey completeness. Record cross-boundary business semantics, authorization outcomes, idempotency/concurrency, limits, compatibility and verification in Integration SD and reference the contract's operation/schema IDs. Preserve server-side enforcement.
-
-Backend feasibility and frontend journey review must use the same version. Return proposed changes with rationale, affected IDs and consumer/provider impact. Only `system-design-agent` reconciles shared changes, records `Contract-Ready` and distributes the accepted version/hash. Later material changes reopen affected branch decisions, examples/mocks, contract verification and readiness; unrelated work may continue.
+Require both affected reviews on one version. Return proposed changes with IDs, rationale and consumer/provider impact. Only the coordinator reconciles, records `Contract-Ready` and distributes version/hash. Reopen affected decisions, examples/mocks, verification and readiness on material changes.
 
 ## Core Rules
 
@@ -46,7 +43,7 @@ Backend feasibility and frontend journey review must use the same version. Retur
 
 ## Mandatory Workflow
 
-**Complete steps 1 through 8 in order for every API design, implementation, or review task.** Record the outcome of each step for the affected contract. A focused change may confirm existing decisions with evidence. Mark a step or check `Not applicable` with a reason when it falls outside the interaction or task scope. If a required input or decision is missing, mark the affected step `Blocked` and stop dependent work.
+**Complete steps 1 through 8 in order for every API design, implementation, or review task.** Record mode, scope and each outcome. Verify reuse against current requirements, design, dependencies and evidence. Justify `Not applicable`. Mark missing inputs or decisions `Blocked` and stop dependent work.
 
 1. Confirm consumers, use cases, trust boundaries, data classification, expected traffic, latency goals, and compatibility commitments. Distinguish hard requirements from preferences.
 2. **Select or confirm the best-fit API design for each interaction.** Use [API design selection](references/contracts-and-protocols.md#api-design-selection) to compare plausible interaction styles, protocols, and contract shapes against the requirements. Eliminate options that fail a hard requirement and select the simplest viable design that fits the remaining priorities. Record the deciding requirements and tradeoffs. Confirm an approved design against the current requirements and route material changes through System Design.

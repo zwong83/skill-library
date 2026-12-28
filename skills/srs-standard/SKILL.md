@@ -1,21 +1,20 @@
 ---
 name: srs-standard
-description: Create or audit implementation-ready Software Requirements Specifications with system context, functional and non-functional requirements, external interfaces, data behavior, traceability, acceptance, and approval control; use for software requirements, not architecture or code design.
+description: Write or audit system behavior, interfaces, quality requirements and traceability in an SRS.
 ---
 
 # Standard Software Requirements Specification
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Read required sources fully. Reconcile all approved obligations, exceptions and acceptance criteria with outputs, justified exclusions or gaps by source ID and version. Limit optional reads to the current decision.
 
 - **Required inputs:** Mode, system identity and accepted requirements for new work; complete SRS for refinement/review.
 - **Conditional inputs:** Existing governing accepted FRS, applicable quality/interface/data constraints and change requests.
 - **Optional context:** Examples, notation preferences and labeled implementation suggestions.
 - **Outputs:** SRS or findings with system requirements/NFRs/interfaces, traceability and open decisions at the existing/default destination.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply source/readiness gates; unresolved material decisions or sign-offs prevent approved/implementation-ready claims.
-
 
 Use this skill when the user wants to create, refine, compare, or quality-check an SRS. The SRS translates approved business and product intent into complete software-level requirements that development, QA, operations, and stakeholders can use as a shared reference.
 

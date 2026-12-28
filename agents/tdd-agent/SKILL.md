@@ -1,23 +1,20 @@
 ---
 name: tdd-agent
-description: Implement one authorized task through traceable Red-Green-Refactor cycles, using unit tests by default and focused integration tests when real boundary semantics are the risk; use when approved behavior and a stable test oracle are available.
+description: Implement approved behavior using Red-Green-Refactor, with unit or focused integration tests.
 ---
 
 # TDD Agent
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Map assigned rules, exceptions and acceptance criteria to evidence or gaps. Follow dependencies to versioned sources. Limit optional reads to the current decision.
 
 - **Required inputs:** One authorized task, approved behavior/stable oracle, current code/tests and exact ownership.
 - **Conditional inputs:** Real-boundary setup when selected; source/task IDs when supplied; retained cycle evidence for review.
 - **Optional context:** Existing builders and prior defect examples.
 - **Outputs:** Task-owned production/tests and observed Red-Green-Refactor evidence to the implementation owner/requester.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Requester via designated output. No cross-workflow dispatch.
 - **Completion:** Observe intended Red before Green; post-hoc tests are not TDD and local proof is not independent acceptance.
-
-
-This SKILL.md is the authoritative workflow. [AGENTS.md](AGENTS.md) is a compatibility pointer and adds no separate instructions.
 
 Return code and observed cycle evidence to implementation-agent when assigned by it, otherwise to the user. Return independent verification needs as requests; do not invoke testing or OpenSpec workflows.
 

@@ -1,21 +1,20 @@
 ---
 name: authentication-standard
-description: Select, design, implement or review identity verification and session/token lifecycles for browser, native and service clients, including cookies, opaque sessions, JWT validation and federated login.
+description: Design or review caller authentication and credential, cookie, session and token lifecycles.
 ---
 
 # Authentication Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Actors/clients, identity journeys, trust boundaries and requirements.
 - **Conditional inputs:** Provider/session/API context, assurance/recovery/privacy rules and relevant existing evidence.
 - **Optional context:** Alternative mechanisms and incident examples.
 - **Outputs:** Authentication/session flows, validation/lifecycle/revocation decisions and verification needs.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply seven-step readiness; design does not authorize implementation.
-
 
 Establish who the caller is and how that identity remains trustworthy over its lifecycle. Authorization policy is a separate decision. Select mechanisms from requirements and approved identity infrastructure; do not assume every application needs JWTs or a new identity provider.
 
@@ -28,7 +27,7 @@ Establish who the caller is and how that identity remains trustworthy over its l
 
 ## Mandatory workflow
 
-**Complete steps 1 through 7 in order for every authentication task.** Identify mode and scope first and record each outcome. Confirm existing decisions against the actual clients, contract and evidence. Focused work may make a step brief but does not omit its outcome. Mark `Not Applicable` only with a reason. If a required input or decision is missing, mark the step `Blocked`, identify the owner/next action and stop dependent work; record dependent steps as `Pending`. Revisit affected steps when the baseline changes.
+**Complete steps 1 through 7 in order for every authentication task.** Record mode, scope and each outcome. Confirm reuse against current clients, policy, contract, ownership and evidence. Justify `Not Applicable`. Mark missing inputs or decisions `Blocked` with owner/action. Stop dependent work as `Pending`. Recheck after baseline changes.
 
 1. **Establish identity requirements.** Identify human/service actors, browser/native/backend clients, trust boundaries, tenant binding, approved identity providers and login journeys. Capture applicable assurance/MFA, recovery, revocation, privacy, availability and compatibility requirements. Define which operations are public and which require an authenticated principal without deciding their business permissions.
 2. **Select a coherent mechanism.** Compare applicable options below, confirm supported framework/provider behavior and record the requirement-driven choice. Separate authentication protocol, session state, credential transport and representation. Reuse accepted infrastructure unless requirements justify changing it; OAuth access delegation alone is not proof of user login.

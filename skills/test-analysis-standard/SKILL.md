@@ -1,21 +1,20 @@
 ---
 name: test-analysis-standard
-description: Analyze approved requirements, relevant design and change impact to produce a complete traceable Test Case Matrix, specialist allocation, prerequisites, outputs, coverage, and evidence criteria before coding or during a later coverage review; use for TA, not test-code generation.
+description: Derive a traceable test case matrix, level decisions, prerequisites and coverage gaps from approved behavior.
 ---
 
 # Test Analysis Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Read required sources fully. Reconcile all approved obligations, exceptions and acceptance criteria with outputs, justified exclusions or gaps by source ID and version. Limit optional reads to the current decision.
 
 - **Required inputs:** Analysis/review scope, approved behavior/acceptance, relevant design and change-impact context.
 - **Conditional inputs:** Diff/snapshot and tests/results for post-implementation review; task IDs/formal artifacts only when supplied or required.
 - **Optional context:** Prior defects and supplementary risk evidence.
 - **Outputs:** Case Matrix/plan, allocation, applicability decisions, prerequisites and TA readiness in the existing/requested artifact.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Resolve source/risk/oracle/owner coverage and conditional decisions; planned setup may suffice for analysis, never for a test pass.
-
 
 Use this skill independently for initial test planning or coverage review after a change. TA defines what must be proven and at which level; it does not write code, execute tests or replace requirements. Formal OpenSpec artifacts and lifecycle modes are optional context, not universal prerequisites. Preserve any explicitly mandated project gates.
 

@@ -1,27 +1,26 @@
 ---
 name: middleware-engineering-agent
-description: Select, design, implement, review or troubleshoot cache and message behavior, then bounded backend resilience, using only the cache, message and backend-resilience standards.
+description: Design or troubleshoot cache, messaging and backend resilience in dependency order.
 ---
 
 # Middleware Engineering Agent
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Map assigned rules, exceptions and acceptance criteria to evidence or gaps. Follow dependencies to versioned sources. Limit optional reads to the current decision.
 
 - **Required inputs:** Cache/message/dependency scope, workload/consistency/failure requirements and relevant source/identity boundaries.
 - **Conditional inputs:** Current topology/configuration/incidents for diagnosis; architecture/identity/API context for SD; target authorization for actual changes.
 - **Optional context:** Technology alternatives and prior measurements.
 - **Outputs:** Cache/message/resilience decisions or changes/findings, SD diagrams and seven outcomes to coordinator or requester.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Requester via designated output. No cross-workflow dispatch.
 - **Completion:** Justify absent caching/messaging separately from resilience; preserve the three-skill scope and readiness rules.
 
-
-Own assigned cache/message behavior and dependency failure controls. For System Design, return to `backend-design-agent` under the [assignment and return contract](../system-design-agent/SKILL.md#assignment-and-return-contract). This file is authoritative; `AGENTS.md` is a compatibility pointer.
+Own assigned cache/message behavior and dependency failure controls. For System Design, return to `backend-design-agent` under the [assignment and return contract](../system-design-agent/SKILL.md#assignment-and-return-contract).
 
 ## System Design presentation requirement
 
-For System Design work, follow the shared [mandatory diagram-first presentation](../system-design-agent/SKILL.md#mandatory-diagram-first-presentation). Develop or confirm the assigned views before writing supplementary explanations. Lead each substantive technical section and feature handoff with its relevant diagram(s), then short captions and exact rule/decision/evidence tables or notes. Show material behavior and failure/recovery paths visually; text and diagram inventories cannot replace them. Keep workflow outcomes after the technical content. Confirm scope-based reuse and diagram/source consistency; missing required views or prose-first technical sections prevent affected design readiness. Review-only or blocked work follows the shared scoped-review rules without inventing evidence. Preserve this agent's skill allowlist and artifact ownership.
+Apply the [diagram gate](../system-design-agent/SKILL.md#mandatory-diagram-first-presentation). Lead each technical section, feature and handoff with its view, including failure and recovery. Missing views block readiness.
 
 ## Skill boundary
 
@@ -29,7 +28,7 @@ Load only [cache-standard](../../skills/cache-standard/SKILL.md), then [message-
 
 ## Mandatory workflow
 
-**Complete steps 1 through 7 in order for every middleware assignment.** Identify mode/scope and record each outcome. Confirm existing decisions against deployed technology, versions, requirements and evidence. Focused work may shorten a step; `Not Applicable` requires a reason. Mark missing required decisions `Blocked`, identify owner/next action and stop dependent work, recording it as `Pending`. Revisit affected outcomes after accepted changes.
+**Complete steps 1 through 7 in order for every assignment.** Record mode, scope and all outcomes. Verify reuse against deployed technology, versions, requirements and evidence. Justify `Not Applicable`. Mark missing inputs `Blocked` with owner/action and stop dependent work as `Pending`. Recheck affected decisions after changes. Limit contract-review to assigned draft questions.
 
 1. **Confirm requirements and baseline.** Establish review/design/implementation/troubleshooting scope, business outcome, source of truth, data and identity boundaries, workload, latency/availability/recovery targets, compatibility and failure tolerances. In System Design consume the assigned draft or accepted API and architecture/identity handoffs.
 2. **Decide caching.** Apply the cache skill's applicable workflow: first prove need, choose/confirm technology, then a compatible pattern. Specify key/value/TTL, freshness/invalidation, tenant/security scope, capacity and source fallback. Record `Not Applicable` when direct access meets requirements; do not introduce a cache by default.

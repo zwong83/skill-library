@@ -1,21 +1,20 @@
 ---
 name: deployment-release-standard
-description: Design, implement, or review safe software build, deployment, and release processes, including immutable artifacts, provenance, environments, promotion, compatibility, database and configuration sequencing, rolling/canary/blue-green rollout, feature release, health gates, rollback or roll-forward, approvals, evidence, and cleanup.
+description: Design or review build, promotion, rollout, rollback and release readiness controls.
 ---
 
 # Deployment and Release Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Release unit/artifact, environments, owners, risk and compatibility requirements.
 - **Conditional inputs:** Existing pipeline/topology, migration/recovery obligations and evidence; authorization for actual delivery actions.
 - **Optional context:** Prior rollout incidents and alternative strategies.
 - **Outputs:** Artifact/pipeline model, rollout/migration/recovery plan, gates, owners and evidence.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply mode-specific readiness; delivery design is not a deployed release or authorization to deploy.
-
 
 Use this skill when software, configuration, schema, infrastructure, or a feature must move safely from source through environments into user-visible operation.
 

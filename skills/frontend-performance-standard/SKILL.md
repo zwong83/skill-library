@@ -1,23 +1,22 @@
 ---
 name: frontend-performance-standard
-description: Design, implement, or review measurable web-frontend loading, rendering, interaction, responsiveness, bundle, image/font, memory, caching, and real-user performance budgets and regression evidence; not for backend capacity planning.
+description: Define and verify client performance budgets, loading, rendering and resource use.
 ---
 
 # Frontend Performance Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Critical routes/journeys, device/network/user populations and approved performance targets.
 - **Conditional inputs:** Measurements and comparable environment for diagnosis/verification; code/assets/runtime context for changes.
 - **Optional context:** Historical trends and candidate optimizations.
 - **Outputs:** Budgets, bottleneck findings, selected controls, lab/RUM/regression plan and observed results.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Declare evidence comparability and limits; plans alone do not demonstrate performance attainment.
 
-
-When used by a dedicated frontend design specialist, honor that agent's explicit skill boundary, including transitive references. Route other concerns as evidence or change requests through `frontend-design-agent`; do not load additional skills or take over another specialist's decisions. Standalone use retains the applicable routing below.
+Frontend specialists must honor their skill limits transitively. Route adjacent decisions via `frontend-design-agent`. Standalone routing follows below.
 
 Use this skill when user-perceived loading, rendering, interaction, memory, or asset cost can affect product success.
 

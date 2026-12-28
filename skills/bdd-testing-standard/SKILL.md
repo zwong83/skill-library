@@ -1,21 +1,20 @@
 ---
 name: bdd-testing-standard
-description: Discover and specify business behavior through concrete Given/When/Then examples, then automate, execute or review acceptance scenarios with traceable evidence; use for BDD without assuming a particular test level or runner.
+description: Specify shared Given/When/Then acceptance examples and verify behavior with traceable BDD evidence.
 ---
 
 # BDD Testing Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Selected scope and approved FRS behavior/acceptance or named equivalent; existing authoritative scenario location/version.
 - **Conditional inputs:** Code/bindings/environment/data and permissions for automation/execution; retained results for review; proposals may be drafted pending source decisions.
 - **Optional context:** PRD goals, design and prior examples unless decision-critical.
 - **Outputs:** One shared scenario set by IDs/version, authorized bindings, separate run evidence and scoped BDD status.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply seven-step gates; BDD-Specified is not BDD-Passed and repeated phases do not create scenario copies.
-
 
 BDD connects shared business understanding to executable examples. Use it before coding to clarify acceptance behavior or after coding to automate and verify approved scenarios. It complements TDD and does not authorize production implementation. Requirements owners decide behavior; test authors make it observable. Formal OpenSpec, Test Analysis and a specific Gherkin runner are not prerequisites unless required by the project.
 

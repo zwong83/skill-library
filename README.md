@@ -6,6 +6,14 @@ Reusable workflows for AI agents that create and review business, product, softw
 
 This library is not limited to Codex. Its core content is Markdown-based and can be used by any AI agent or runtime that can read `SKILL.md` and follow Markdown instructions. Codex-specific metadata is included where useful, but it is optional to other runtimes.
 
+## Context and requirement coverage
+
+Read complete governing inputs wherever required. For large sources, work through sections and keep the existing coverage record current. Follow referenced dependencies and exceptions before deciding. Use the current workflow and only the standards, profiles and reference sections its mode requires.
+
+For authorized delegation, prefer fresh context when supported. Include scope, authority, source locations and versions, exact rules and exceptions, acceptance criteria, predecessor decisions, constraints, open issues, artifact ownership and expected verification. Return decisions and evidence by ID or accessible location. Supply any required content the coordinator cannot retrieve. Reopen affected results after changes.
+
+Reconcile the full approved inventory with outputs and verification. Keep omissions, unresolved decisions, approved exclusions and later increments distinct. Use existing artifacts and numbered outcomes. A summary cannot replace a governing source or authorize more work.
+
 ## Input and output contracts
 
 Every workflow `SKILL.md` exposes an **Input and output contract** with required inputs, conditional inputs, optional context, outputs, destination/consumer and completion criteria. These summaries point readers to the existing detailed workflow and gates; they do not replace them or broaden authority. The PlantUML syntax reference uses a lighter context/result contract.
@@ -111,7 +119,7 @@ All nine testing specialists, Test Analysis and TDD retain seven mandatory steps
 
 When Implementation is directly invoked at root depth 0, its coding children are depth 1. Respect actual runtime depth/shared slots instead of assuming an SDD parent. Only independent scopes with stable prerequisites and exclusive writes may run concurrently. Code-ready/local-check status, independent verification status and OpenSpec artifact/acceptance status remain separate; a combined acceptance task cannot pass with missing required evidence.
 
-`ui-ux-pro-max` is an external installed skill used conditionally by Product and Frontend Experience, resolved from the runtime skill catalog; it is not vendored here. Product uses [bounded UX exploration](skills/prd-standard/references/product-ux-exploration.md) for requirement-dependent journeys, navigation, usability and conceptual wireframes. Frontend Experience reuses accepted product choices and owns detailed visual/interaction design and engineering constraints. Existing accepted UX baselines are reused; missing skill access affects only dependent work. Search results remain recommendations, with acceptance basis and source versions passed downstream. Neither workflow installs the dependency implicitly.
+Product and Frontend Experience resolve `ui-ux-pro-max` through the runtime skill catalog. This library includes a portable copy. Use one resolved installation per assignment. Product uses [bounded UX exploration](skills/prd-standard/references/product-ux-exploration.md) for requirement-dependent journeys, navigation, usability and conceptual wireframes. Frontend Experience reuses accepted product choices and owns detailed visual/interaction design and engineering constraints. Existing accepted UX baselines are reused; missing skill access affects only dependent work. Search results remain recommendations, with acceptance basis and source versions passed downstream. Neither workflow installs the dependency implicitly.
 
 Agent-capable runtimes execute independent backend/frontend branches from the same validated baseline. Each branch's same-scope specialists follow its ordered pass, with accepted decisions handed forward and feedback sent to earlier owners. Only independent scopes with satisfied prerequisites may continue concurrently. Branches respect actual depth/shared concurrency limits and may apply selected profiles sequentially when they cannot spawn children. If the main System Design coordinator cannot delegate, it reports pending branch work rather than loading their technical skills. Other workflows retain their own execution rules.
 

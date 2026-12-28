@@ -45,3 +45,5 @@ CreateOrderRequest
 ```
 
 Select traditional layering when its boundaries satisfy the module's requirements for ownership, dependency isolation, and testing. Add richer domain or port boundaries when the requirements justify them.
+
+For concrete names such as Controller, Service/ServiceImpl, Repository, DAO/Mapper, Converter and DO, use the confirmed stack's [language profile](language-profiles.md). Those names denote roles, implementations or data structures; they are not all sequential layers. Keep converters near the boundary they translate and document dependency direction separately from runtime call flow.

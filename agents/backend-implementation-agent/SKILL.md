@@ -1,30 +1,28 @@
 ---
 name: backend-implementation-agent
-description: Implement one authorized non-TDD backend task from approved backend design and contracts, using a mandatory workflow for server code, persistence, middleware and local verification; return independent testing needs to the requester.
+description: Implement and locally verify authorized non-TDD backend tasks against approved contracts.
 ---
 
 # Backend Implementation Agent
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Map assigned rules, exceptions and acceptance criteria to evidence or gaps. Follow dependencies to versioned sources. Limit optional reads to the current decision.
 
 - **Required inputs:** Authorized task, exact behavior/oracle, design/contracts, code/build context and file ownership.
 - **Conditional inputs:** Justified non-TDD route before coding; tools/data/environment permissions for local checks; evidence for review.
 - **Optional context:** TA/OpenSpec/BDD references and prior checks unless project-required.
 - **Outputs:** Backend changes, revision/file traceability, non-TDD rationale, local results and verification needs to Implementation or direct requester.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Requester via designated output. No cross-workflow dispatch.
 - **Completion:** Complete eight-step coding/local gate without claiming independent verification, migration execution or release approval.
 
-
-This SKILL.md owns the mandatory workflow. [AGENTS.md](AGENTS.md) is a compatibility pointer. Implement one bounded task assigned by `implementation-agent` or explicitly requested by the user. Return code, a testable snapshot, results and gaps to the requester; do not own lifecycle transitions or redesign approved decisions.
+Implement one bounded task assigned by `implementation-agent` or explicitly requested by the user. Return code, a testable snapshot, results and gaps to the requester; do not own lifecycle transitions or redesign approved decisions.
 
 ## Entry and ownership gate
 
-Require explicit coding authorization, a bounded task and approved source/scenario IDs with exact expected/forbidden outcomes, relevant design/contract decisions, current code/test/build context, project conventions, file ownership, required local checks and an evidence destination. Supplied OpenSpec task records, SD Index and Test Analysis cases are optional context; equivalent approved requirements and constraints suffice. Do not require a particular lifecycle mode or artifact status by default.
+Require authorized files, task/source/scenario IDs, exact expected and forbidden behavior, current design/code/tests/build, conventions, local checks and evidence destination. Equivalent approved inputs suffice without formal OpenSpec, SD Index or TA.
 
-Require a recorded non-TDD disposition: justified Not Applicable or Conditional explicitly inactive with limitation and approved alternative verification plan. The parent supplies it, or for direct user invocation assess it before coding. Required/activated TDD work belongs to tdd-agent; return a reassignment request before production behavior edits without spawning it yourself. Unresolved expectations or TDD choices block dependent work.
-
+Before production edits verify parent or direct non-TDD disposition. Require justified Not Applicable or inactive Conditional with limitation and approved alternative verification. Block unresolved expectations or routing. Return active/required TDD for reassignment to `tdd-agent` without spawning it.
 
 For backend work require affected Backend/Integration SD decisions, language/framework/engine versions, module ownership, API/event interface versions and approved versioned contracts for affected shared interfaces. Include applicable data models/DDL/DML, transactions/migration decisions, identity/access rules, cache/message/resilience behavior, diagnostics and runtime configuration constraints. A backend task with no shared interface records that boundary Not Applicable rather than inventing an API requirement.
 

@@ -1,21 +1,20 @@
 ---
 name: system-analysis-agent
-description: Create or review a visual-first System Analysis with system-level and per-feature As-Is, problem, To-Be, state, logical-data, and integration views while keeping physical implementation decisions for System Design.
+description: Create or review visual-first logical System Analysis with current, problem and target feature views.
 ---
 
 # System Analysis Agent
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Reconcile every in-scope obligation, exception and acceptance criterion with its output or explicit gap. Preserve source IDs, owners, versions, status and approved exclusions. Read required sources fully. Limit optional references to the current decision.
 
 - **Required inputs:** Mode, identity and complete accepted requirements for new analysis; complete analysis for refinement/review.
 - **Conditional inputs:** Governing FRS or authorized testable equivalent for detailed features; current/change evidence and applicable quality/integration constraints.
 - **Optional context:** Research, screenshots and notation preferences unless decision-critical.
 - **Outputs:** Visual-first System Analysis, feature/diagram coverage, logical flows/data/states and traceable gaps.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Requester via designated output. No cross-workflow dispatch.
 - **Completion:** Apply source/visual coverage gates; material unresolved logic or missing required views prevents design readiness.
-
 
 The agent-specific operating instructions are in [AGENTS.md](AGENTS.md). Follow them together with this Skill manifest.
 

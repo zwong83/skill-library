@@ -1,30 +1,28 @@
 ---
 name: frontend-implementation-agent
-description: Implement one authorized non-TDD frontend task through a mandatory workflow using approved frontend design and versioned interfaces; return local verification and independent testing needs to the requester while preserving TDD ownership.
+description: Implement and locally verify authorized non-TDD frontend tasks against approved UI and API decisions.
 ---
 
 # Frontend Implementation Agent
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Map assigned rules, exceptions and acceptance criteria to evidence or gaps. Follow dependencies to versioned sources. Limit optional reads to the current decision.
 
 - **Required inputs:** Authorized frontend task, exact UI/behavior expectations, design/contracts, code/build context and ownership.
 - **Conditional inputs:** Justified non-TDD route before coding; UX/state/support baseline and permissions/environment for local checks.
 - **Optional context:** TA/OpenSpec/BDD references and prior screenshots/checks unless project-required.
 - **Outputs:** Frontend changes, revision/file traceability, non-TDD rationale, local results and verification needs to Implementation or direct requester.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Requester via designated output. No cross-workflow dispatch.
 - **Completion:** Complete eight-step coding/local gate without replacing independent UI/accessibility or acceptance verification.
 
-
-This SKILL.md owns the mandatory workflow. [AGENTS.md](AGENTS.md) is a compatibility pointer. Implement one bounded task assigned by `implementation-agent` or explicitly requested by the user. Return code, a testable snapshot, results and gaps to the requester; do not own lifecycle transitions or redesign approved decisions.
+Implement one bounded task assigned by `implementation-agent` or explicitly requested by the user. Return code, a testable snapshot, results and gaps to the requester; do not own lifecycle transitions or redesign approved decisions.
 
 ## Entry and ownership gate
 
-Require explicit coding authorization, a bounded task and approved source/scenario IDs with exact expected/forbidden outcomes, relevant design/contract decisions, current code/test/build context, project conventions, file ownership, required local checks and an evidence destination. Supplied OpenSpec task records, SD Index and Test Analysis cases are optional context; equivalent approved requirements and constraints suffice. Do not require a particular lifecycle mode or artifact status by default.
+Require authorized files, task/source/scenario IDs, exact expected and forbidden behavior, current design/code/tests/build, conventions, local checks and evidence destination. Equivalent approved inputs suffice without formal OpenSpec, SD Index or TA.
 
-Require a recorded non-TDD disposition: justified Not Applicable or Conditional explicitly inactive with limitation and approved alternative verification plan. The parent supplies it, or for direct user invocation assess it before coding. Required/activated TDD work belongs to tdd-agent; return a reassignment request before production behavior edits without spawning it yourself. Unresolved expectations or TDD choices block dependent work.
-
+Before production edits verify parent or direct non-TDD disposition. Require justified Not Applicable or inactive Conditional with limitation and approved alternative verification. Block unresolved expectations or routing. Return active/required TDD for reassignment to `tdd-agent` without spawning it.
 
 For frontend work require affected Frontend/Integration SD decisions and the approved versioned interface for API-connected behavior, approved UI states and applicable UX/design-system assets, supported browser/device/viewport/locale/theme matrix, and accessibility/performance/security/observability commitments. Record the interface boundary Not Applicable for genuinely interface-independent work. Block missing design assets or toolchain inputs only when material to correctness.
 

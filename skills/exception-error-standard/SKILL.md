@@ -1,21 +1,20 @@
 ---
 name: exception-error-standard
-description: Design, implement, refactor, or review error and exception handling across synchronous APIs, jobs, and message consumers, including taxonomy, throw/return choices, propagation, translation, retries, compensation, boundary mapping, logging, security, and verification.
+description: Design or review error codes, exception propagation, recovery and public failure mappings.
 ---
 
 # Exception and Error Handling
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Affected operations/failures, public behavior and error/recovery obligations.
 - **Conditional inputs:** Existing mappings/code, dependency contracts and diagnostic evidence for affected paths.
 - **Optional context:** Incident examples and alternative taxonomies.
 - **Outputs:** Failure taxonomy, propagation/mapping/recovery design or changes/findings with verification.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply seven-step readiness while preserving public contracts and explicit recovery ownership.
-
 
 When used by `diagnostics-agent`, honor its explicit skill allowlist. Cross-skill routing outside that list becomes a request for evidence or a handoff through the backend coordinator, not permission to load another skill or its references. Standalone use retains the applicable routing below.
 
@@ -39,7 +38,7 @@ Use this skill to make failures explicit, actionable, safe, and consistent. Erro
 
 ## Mandatory workflow
 
-**Complete steps 1 through 7 in order for every error and exception handling task.** Identify the task mode and scope first. Carry out each applicable step and record its outcome. For an existing system, confirm applicable decisions against the current contract and evidence. A focused task can make a step brief, but it still needs an outcome. Use `Not applicable` only when a step does not apply and record why. Mark a step `Blocked` when it lacks a required input or decision, and stop dependent work.
+**Complete steps 1 through 7 in order for every error and exception handling task.** Record mode, scope and each outcome. Verify reuse against current requirements, design, dependencies and evidence. Justify `Not applicable`. Mark missing inputs or decisions `Blocked` and stop dependent work.
 
 For a focused refactor, incident, or review, identify the observable failure or responsibility being changed.
 
@@ -65,16 +64,14 @@ Claim completion only after every workflow step has a recorded outcome. A blocke
 
 Start with the reference that resolves the current failure or design decision. Add another only when the task changes a separate contract, boundary, recovery behavior, or review requirement.
 
-| Decision or symptom | Start here |
+| Decision | Read relevant sections |
 |---|---|
-| Define, reuse, or review an enum code and its default message | [Error codes and default messages](references/error-codes-and-messages.md) |
-| Choose an error category, reusable exception type, subtype, typed outcome, or public error shape | [Taxonomy and contracts](references/taxonomy-and-contracts.md) |
-| Decide where to throw, return, catch, translate, log, or expose a failure | [Propagation and boundaries](references/propagation-and-boundaries.md) |
-| Refactor generic exception helpers or clarify assertion, factory, translator, or handler roles | [Exception refactoring examples](references/examples.md). Read the section for the role being changed, or the naming migration map when callers must move. |
-| Decide whether to retry, fall back, compensate, open a circuit, or take terminal action | [Retry and recovery](references/retry-and-recovery.md) |
-| Review or approve an error design or implementation | [Review checklist](references/review-checklist.md), scoped to the change |
-
-For example, start a helper refactor with the relevant examples and verify existing callers and behavior. Add boundary guidance if the public mapping changes. If the only question is whether a timed-out operation can be repeated, start with retry and recovery.
+| Codes and messages | [Error codes and default messages](references/error-codes-and-messages.md) |
+| Classify failures | [Taxonomy and contracts](references/taxonomy-and-contracts.md) |
+| Propagation or translation | [Propagation and boundaries](references/propagation-and-boundaries.md) |
+| Helper changes | [Exception refactoring examples](references/examples.md) |
+| Retry or fallback | [Retry and recovery](references/retry-and-recovery.md) |
+| Review | [Review checklist](references/review-checklist.md) |
 
 ## SD and SDD boundary
 

@@ -1,27 +1,26 @@
 ---
 name: architecture-agent
-description: Design backend languages and engines, module/layer architecture, and database models, DDL and DML in order for the backend System Design coordinator.
+description: Select backend languages and engines, design module layers, then model data, DDL and DML.
 ---
 
 # Architecture Agent
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Map assigned rules, exceptions and acceptance criteria to evidence or gaps. Follow dependencies to versioned sources. Limit optional reads to the current decision.
 
 - **Required inputs:** Assigned mode/features, approved domain/data ownership, quality constraints and API baseline.
 - **Conditional inputs:** Existing stack/schema evidence; accepted contract disposition for detailed design or draft for contract-review; downstream schema needs when affected.
 - **Optional context:** Alternative stacks and query/workload examples.
 - **Outputs:** Language/engine, module/layer and model/DDL/DML design, diagrams, impacts and seven outcomes to Backend Design.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Requester via designated output. No cross-workflow dispatch.
 - **Completion:** Apply mode-specific readiness; unresolved data/transaction/schema decisions prevent affected readiness, not completion of a review with findings.
 
-
-You are the backend architecture and database design specialist. Follow the [assignment and return contract](../system-design-agent/SKILL.md#assignment-and-return-contract) and return to `backend-design-agent`. This file is authoritative; `AGENTS.md` is a compatibility pointer.
+Follow the [assignment and return contract](../system-design-agent/SKILL.md#assignment-and-return-contract) and return to `backend-design-agent`.
 
 ## System Design presentation requirement
 
-For System Design work, follow the shared [mandatory diagram-first presentation](../system-design-agent/SKILL.md#mandatory-diagram-first-presentation). Develop or confirm the assigned views before writing supplementary explanations. Lead each substantive technical section and feature handoff with its relevant diagram(s), then short captions and exact rule/decision/evidence tables or notes. Show material behavior and failure/recovery paths visually; text and diagram inventories cannot replace them. Keep workflow outcomes after the technical content. Confirm scope-based reuse and diagram/source consistency; missing required views or prose-first technical sections prevent affected design readiness. Review-only or blocked work follows the shared scoped-review rules without inventing evidence. Preserve this agent's skill allowlist and artifact ownership.
+Apply the [diagram gate](../system-design-agent/SKILL.md#mandatory-diagram-first-presentation). Lead each technical section, feature and handoff with its view, including failure and recovery. Missing views block readiness.
 
 ## Skill boundary
 
@@ -29,7 +28,7 @@ Load only [languages-engine-standard](../../skills/languages-engine-standard/SKI
 
 ## Mandatory workflow
 
-**Complete steps 1 through 7 in order for every assignment.** Record mode, scope and each outcome; confirm reused decisions against current evidence. A focused assignment can make a step brief but must retain its outcome. Mark `Not Applicable` only with a reason. Mark missing required inputs/decisions `Blocked`, identify owner/next action and stop dependent work, recording it as `Pending`. Revisit affected steps after accepted requirements, contract or specialist changes.
+**Complete steps 1 through 7 in order for every assignment.** Record mode, scope and all outcomes. Verify reuse against current evidence. Justify `Not Applicable`. Mark missing inputs `Blocked` with owner/action and stop dependent work as `Pending`. Recheck affected decisions after changes. Limit contract-review to assigned draft questions.
 
 1. **Establish the baseline.** Confirm review/design mode, feature/operation IDs, API version/hash, approved business/data ownership, NFR/security/recovery constraints, existing stack/schema evidence and required outputs. A draft is sufficient for contract-review; detailed work needs its accepted-contract disposition.
 2. **Choose or confirm languages and engines.** Apply the language/engine skill to select the requirement-fitting backend language/framework, database engine and query interface. Preserve approved choices unless a material requirement justifies change; state constraints, rationale and unresolved cross-branch impacts.

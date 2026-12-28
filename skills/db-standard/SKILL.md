@@ -1,21 +1,20 @@
 ---
 name: db-standard
-description: Design, implement, review, or troubleshoot reliable data persistence, including datastore selection, ownership, logical and physical models, constraints, access paths, queries, indexes, transactions, isolation, locking, concurrency, migrations, backfills, retention, backup, restore, pooling, security, and operations.
+description: Select stores and design, implement or troubleshoot schemas, DDL/DML, queries, transactions and migrations.
 ---
 
 # Database Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Source of truth, data owners/consumers, classification, invariants and lifecycle.
 - **Conditional inputs:** Engine/schema/query/workload evidence for existing systems; relevant migration/recovery/transaction constraints and target authorization for execution.
 - **Optional context:** Candidate datastores and benchmark history.
 - **Outputs:** Models, applicable DDL/DML, access paths, transaction/migration/recovery decisions or scoped changes/findings.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply ten-step readiness; generated migration assets do not imply migration execution authority.
-
 
 When used by `architecture-agent`, honor its explicit skill allowlist. Cross-skill routing outside that list becomes a request for evidence or a handoff through the backend coordinator, not permission to load another skill or its references. Standalone use retains the applicable routing below.
 
@@ -38,7 +37,7 @@ Use this skill when a change introduces or modifies durable state, a datastore, 
 
 ## Mandatory workflow
 
-**Complete steps 1 through 10 in order for every database task.** Identify the task mode and scope first. Carry out each applicable step and record its outcome. For an existing system, confirm applicable decisions against the current contract and evidence. A focused task can make a step brief, but it still needs an outcome. Use `Not applicable` only when a step does not apply and record why. Mark a step `Blocked` when it lacks a required input or decision, and stop dependent work.
+**Complete steps 1 through 10 in order for every database task.** Record mode, scope and each outcome. Verify reuse against current requirements, design, dependencies and evidence. Justify `Not applicable`. Mark missing inputs or decisions `Blocked` and stop dependent work.
 
 Identify whether the task is selection, design, implementation, troubleshooting, or review. For an existing system, start with the affected operation and inspect the relevant datastore version, driver, pool, framework, SQL conventions, migrations, query plans, or transaction mechanism. Preserve established architecture and conventions. Reconsider the datastore only when the task or workload calls for it. Use intentional predicates for updates and deletes, and check affected row counts when correctness depends on them.
 
@@ -73,19 +72,17 @@ Claim completion only after every workflow step has a recorded outcome. A blocke
 
 ## Choose references for the task
 
-Read the reference or section that addresses the current decision first. Add another only if it answers a distinct requirement or a finding changes the scope. Use the readiness gate for a full design or readiness review and assess the items affected by a focused change.
+Use the readiness gate for a full design or readiness review and assess the items affected by a focused change.
 
-| Decision or symptom | Start here |
+| Decision | Read relevant sections |
 |---|---|
-| Select a datastore or justify moving off an existing one | [Database selection](references/selection.md). Use [store selection](references/data-model-and-access.md#store-selection) when the decision must be recorded in System Design. |
-| Design entities, relationships, keys, constraints, or normalization | [Database design](references/design.md). Use [ownership](references/data-model-and-access.md#ownership-and-source-of-truth) or [logical and physical model](references/data-model-and-access.md#logical-and-physical-model) when the decision concerns data authority, tenant scope, retention, or physical representation. |
-| Investigate a slow query, choose an index, or design pagination or batching | [Queries and access paths](references/data-model-and-access.md#queries-and-access-paths) or [pagination and batching](references/data-model-and-access.md#pagination-and-batching), depending on the issue. |
-| Write or review SQL/DML, persistence framework code, or database access tests | [Implementation and DML](references/implementation.md). For a pool or driver issue, start with [connections and drivers](references/data-model-and-access.md#connections-and-drivers). |
-| Diagnose deadlocks or choose isolation, locking, conflict handling, or a cross-resource consistency strategy | [Transactions and isolation](references/transactions-migrations-and-operations.md#transactions-and-isolation) or [multi-resource consistency](references/transactions-migrations-and-operations.md#multi-resource-consistency) for a cross-resource write. |
-| Evolve a schema or move existing data | [Migration lifecycle](references/transactions-migrations-and-operations.md#migration-lifecycle). Use [backfills](references/transactions-migrations-and-operations.md#backfills) when data must be rewritten. |
-| Set recovery objectives, verify a restore, or review database operations | [Backup, restore, and recovery](references/transactions-migrations-and-operations.md#backup-restore-and-recovery) or [operational review](references/transactions-migrations-and-operations.md#operational-review), based on the task. |
-
-For example, investigate a slow query using the access-path section and its execution plan. Add transaction guidance if lock evidence explains the slowdown. Datastore selection applies only if there is a separate reason to evaluate the datastore.
+| Select store or record SD choice | [Database selection](references/selection.md), [store selection](references/data-model-and-access.md#store-selection) |
+| Model, tenant, ownership or retention | [Database design](references/design.md), [ownership](references/data-model-and-access.md#ownership-and-source-of-truth), [logical and physical model](references/data-model-and-access.md#logical-and-physical-model) |
+| Index, query or paging | [Queries and access paths](references/data-model-and-access.md#queries-and-access-paths), [pagination and batching](references/data-model-and-access.md#pagination-and-batching) |
+| SQL, tests or driver issues | [Implementation and DML](references/implementation.md), [connections and drivers](references/data-model-and-access.md#connections-and-drivers) |
+| Locks or cross-resource writes | [Transactions and isolation](references/transactions-migrations-and-operations.md#transactions-and-isolation), [multi-resource consistency](references/transactions-migrations-and-operations.md#multi-resource-consistency) |
+| Schema or data change | [Migration lifecycle](references/transactions-migrations-and-operations.md#migration-lifecycle), [backfills](references/transactions-migrations-and-operations.md#backfills) |
+| Restore or operations | [Backup, restore, and recovery](references/transactions-migrations-and-operations.md#backup-restore-and-recovery), [operational review](references/transactions-migrations-and-operations.md#operational-review) |
 
 ### Related skills
 

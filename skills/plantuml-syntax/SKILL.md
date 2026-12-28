@@ -1,6 +1,6 @@
 ---
 name: plantuml-syntax
-description: Authoritative reference for PlantUML diagram syntax. Provides UML and non-UML diagram types, syntax patterns, examples, and setup guidance for generating accurate PlantUML diagrams.
+description: Look up PlantUML diagram types, syntax, includes and rendering setup.
 allowed-tools: Read, Glob, Grep
 ---
 
@@ -17,22 +17,7 @@ allowed-tools: Read, Glob, Grep
 
 ## Overview
 
-PlantUML is a Java-based tool that creates diagrams from text descriptions. It supports comprehensive UML diagrams and many non-UML diagram types.
-
-**Key advantages:**
-
-- Most comprehensive diagram support (15+ types)
-- Mature C4 model integration with icons/sprites
-- Extensive customization options
-- Battle-tested (since 2009)
-
-**Requirements:**
-
-- Java Runtime Environment (JRE)
-- GraphViz (for some diagram types)
-- Or use Docker: `docker run -p 8080:8080 plantuml/plantuml-server`
-
----
+Use the intended view and source IDs to select one diagram type. Read only its syntax and any required setup or styling. Preserve business branches, exceptions and traceability. Rendering may need Java and GraphViz or a configured server.
 
 ## Diagram Types Quick Reference
 
@@ -181,35 +166,3 @@ For detailed syntax and complete examples, see:
 | `.plantuml` | Alternative extension |
 | `.pu` | Short extension |
 | `.iuml` | Include file |
-
----
-
-## Test Scenarios
-
-### Scenario 1: Creating a sequence diagram
-
-**Query:** "Create a PlantUML sequence diagram for user authentication"
-
-**Expected:** Skill activates, provides sequence syntax with participants, arrows, and alt/else blocks
-
-### Scenario 2: Creating a class diagram
-
-**Query:** "Generate a PlantUML class diagram for an e-commerce domain"
-
-**Expected:** Skill activates, provides class syntax with relationships and cardinality
-
-### Scenario 3: Creating a C4 diagram
-
-**Query:** "Create a C4 container diagram in PlantUML"
-
-**Expected:** Skill activates, directs to c4.md reference for includes and syntax
-
----
-
-**Last Updated:** 2025-12-28
-**PlantUML Version:** 1.2024.6
-
-## Version History
-
-- **v1.1.0** (2025-12-28): Refactored to progressive disclosure - extracted content to references/
-- **v1.0.0** (2025-12-26): Initial release

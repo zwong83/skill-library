@@ -1,21 +1,20 @@
 ---
 name: languages-engine-standard
-description: Select or review frontend and backend languages and frameworks, database engines, and query languages or interfaces from project requirements. Use for stack selection, material technology changes, and evidence-based confirmation of an existing stack.
+description: Select or confirm frontend and backend languages, frameworks, database engines and query interfaces.
 ---
 
 # Languages and Database Engine Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Affected frontend/backend/data decisions, governing requirements/constraints and approved/current stack.
 - **Conditional inputs:** Runtime/hosting, team, license/cost, data/recovery evidence when decisive; existing-stack evidence for changes.
 - **Optional context:** Candidate technologies and representative comparisons.
 - **Outputs:** Choice/requirements/alternatives/versions decision table with evidence or verification needs.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Complete eight outcomes; recommendations are not approved stack decisions and planned checks are not execution.
-
 
 When used by `architecture-agent`, honor its explicit skill allowlist. Cross-skill routing outside that list becomes a request for evidence or a handoff through the backend coordinator, not permission to load another skill or its references. When used by `frontend-architecture-agent`, apply its frontend-only scope and skill boundary; route backend/database or other specialist decisions through `frontend-design-agent` instead of loading additional skills. Standalone use retains the applicable routing below.
 

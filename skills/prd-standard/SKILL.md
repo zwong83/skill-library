@@ -1,21 +1,20 @@
 ---
 name: prd-standard
-description: Create or audit structured, AI-ready Product Requirements Documents with problem framing, target users, measurable outcomes, user stories, prioritized requirements, UX, scope, risks, milestones, and open decisions; use for product requirements, not standalone system architecture or code implementation.
+description: Write or audit product requirements, user journeys, outcomes, scope and priority in a PRD.
 ---
 
 # Standard PRD Authoring and Review
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Read required sources fully. Reconcile all approved obligations, exceptions and acceptance criteria with outputs, justified exclusions or gaps by source ID and version. Limit optional reads to the current decision.
 
 - **Required inputs:** Mode, product identity and problem/users/outcome for drafting; complete PRD for refinement/review.
 - **Conditional inputs:** Governing BRD or explicit waiver under existing rules; research, constraints and change requests when decisions depend on them.
 - **Optional context:** Competitive examples, wireframes and wording preferences.
 - **Outputs:** PRD or findings with outcomes, feature/story/acceptance mapping, scope and unresolved decisions.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply PRD quality/readiness rules; document completion is not approval with material decisions unresolved.
-
 
 Use this skill when the user wants to create, refine, compare, or quality-check a Product Requirements Document (PRD), especially one that will guide both product teams and AI coding tools.
 

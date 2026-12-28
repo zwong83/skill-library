@@ -1,0 +1,11 @@
+# System Design readiness checks
+
+Assess these checks directly, recording `Pass`, `Gap` or `Needs decision`, with evidence and an owner for gaps:
+
+- **Sources and coverage:** every applicable approved obligation and actual operation maps to a feature, technical realization and verification; omissions differ from approved exclusions. Source versions and remaining approvals are visible.
+- **Contract consistency:** applicable contract review and validation evidence is present; both branches and their examples/diagrams use the accepted version; authorization, error, state, concurrency, retry and compatibility behavior agrees across boundaries.
+- **Visual design:** every substantive technical section opens with its relevant diagram(s), followed by supporting notes/specifications; the Index opens with its authority/navigation view. Reject prose-first sections and diagram placeholders. System-level target architecture, main flow and runtime/deployment topology are present; brownfield current/problem views have evidence. Every feature has a target technical-flow diagram plus applicable state, data, middleware and frontend views. Diagrams have stable IDs, ownership, traceability, readable sources and reported syntax/render validation or limitations.
+- **Backend completeness:** branch evidence covers architecture and dependency direction, domain/data ownership, physical models, proposed DDL, parameterized DML/query catalog, transactions/access paths, migration/recovery and middleware behavior where applicable. Required data and middleware readiness is resolved.
+- **Frontend completeness:** branch evidence covers routes, components, state/data, full UI states, responsive/accessibility/localization, performance, client security, observability and build/delivery where applicable, without transferring authoritative server rules to clients.
+- **Quality and operations:** branch evidence maps security/privacy, resilience, performance/capacity, recovery, configuration, observability, deployment and support decisions to requirements, owners and verification. Planned checks are distinguished from checks actually executed.
+- **Authority and readiness:** document/schema/database authorities agree, shared rules are not duplicated, material blockers are resolved, required sign-offs are recorded and no unapproved scope or implementation is introduced.

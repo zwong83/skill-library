@@ -17,5 +17,6 @@ Report each item as `Pass`, `Gap`, `Needs decision`, or `Not applicable`.
 - Shared modules have narrow ownership and no dependency cycles.
 - Controllers, application services, domain objects/services, repositories, cache/broker clients, and composition code are placed according to the selected model without vendor leakage inward.
 - The composition root and runtime wiring are explicit.
+- When concrete stack guidance is used, the selected language/framework and relevant versions are confirmed; profile conventions fit the approved architecture. Service interfaces, repository/DAO wrappers and model conversions each have a purpose. DI lifetimes, transaction/session ownership, runtime validation and module visibility are checked where applicable; other stack profiles are not loaded by default.
 - Unit, contract, integration, architecture, and end-to-end tests are assigned to the right boundaries.
 - SD decisions map to concrete SDD modules/tasks without silent architecture changes.

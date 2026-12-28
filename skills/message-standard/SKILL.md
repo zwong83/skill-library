@@ -1,21 +1,20 @@
 ---
 name: message-standard
-description: Design, implement, review, or troubleshoot language-neutral asynchronous messaging and event streaming, including contracts, ownership, delivery semantics, idempotency, ordering, retries, dead letters, outbox/inbox coordination, security, observability, and Kafka, RabbitMQ, RocketMQ, and Pulsar.
+description: Design or troubleshoot asynchronous messaging, event contracts, broker delivery and idempotency.
 ---
 
 # Messaging Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Message purpose, producers/consumers, business semantics and delivery/consistency requirements.
 - **Conditional inputs:** Existing schemas/topology/broker versions, capacity/recovery evidence and authorization for actual changes.
 - **Optional context:** Alternative brokers/patterns and prior incidents.
 - **Outputs:** Messaging contracts/topology, publish/consume/retry/recovery design or scoped changes/findings.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply seven-step readiness with explicit guarantees, ownership and failure handling.
-
 
 When used by `middleware-engineering-agent`, honor its explicit skill allowlist. Cross-skill routing outside that list becomes a request for evidence or a handoff through the backend coordinator, not permission to load another skill or its references. Standalone use retains the applicable routing below.
 
@@ -38,7 +37,7 @@ Use this skill to define reliable asynchronous boundaries. Start with business s
 
 ## Mandatory workflow
 
-**Complete steps 1 through 7 in order for every messaging task.** Identify the task mode and scope first. Carry out each applicable step and record its outcome. For an existing system, confirm applicable decisions against the current contract and evidence. A focused task can make a step brief, but it still needs an outcome. Use `Not applicable` only when a step does not apply and record why. Mark a step `Blocked` when it lacks a required input or decision, and stop dependent work.
+**Complete steps 1 through 7 in order for every messaging task.** Record mode, scope and each outcome. Verify reuse against current requirements, design, dependencies and evidence. Justify `Not applicable`. Mark missing inputs or decisions `Blocked` and stop dependent work.
 
 Identify the affected lifecycle stages for a focused change or incident. Check producer acceptance, broker capacity, consumer lag or rebalancing, downstream saturation, and acknowledgements as relevant before changing retry limits or concurrency.
 
@@ -60,15 +59,15 @@ Claim completion only after every workflow step has a recorded outcome. A blocke
 
 Start with the reference or section that answers the requirement. Load broker-specific details only when a broker is selected or is a serious candidate. Add another reference only if a separate contract, implementation, or diagnostic question needs it.
 
-| Decision or symptom | Start here |
+| Decision | Read relevant sections |
 |---|---|
-| Choose queue versus stream, or locate the stage that failed | [Messaging fundamentals](references/messaging-fundamentals.md) |
-| Define an envelope, owner, schema, privacy boundary, version, or compatibility policy | [Contracts and compatibility](references/contracts-and-compatibility.md) |
-| Choose at-most-once, at-least-once, or a scoped exactly-once guarantee | [Delivery semantics](references/delivery-semantics.md) |
-| Avoid a lost publish after a database commit or coordinate an outbox, CDC, or broker transaction | [Publish coordination](references/delivery-idempotency-and-recovery.md#publish-coordination) |
-| Prevent a duplicate business effect | [Idempotency](references/idempotency.md). Use [consumer processing](references/delivery-idempotency-and-recovery.md#consumer-processing) when ACK, offset commit, or partial batch behavior also matters. |
-| Preserve ordering with concurrent consumers, or define retry, dead letters, and replay | Start with the affected section in [delivery and recovery](references/delivery-idempotency-and-recovery.md). |
-| Review a messaging design or its readiness | [Review checklist](references/review-checklist.md) for items in scope |
+| Queue/stream or failure location | [Messaging fundamentals](references/messaging-fundamentals.md) |
+| Schema and evolution | [Contracts and compatibility](references/contracts-and-compatibility.md) |
+| Delivery guarantee | [Delivery semantics](references/delivery-semantics.md) |
+| Lost publish | [Publish coordination](references/delivery-idempotency-and-recovery.md#publish-coordination) |
+| Duplicate effects, ACKs or batches | [Idempotency](references/idempotency.md), [consumer processing](references/delivery-idempotency-and-recovery.md#consumer-processing) |
+| Ordering or recovery | [delivery and recovery](references/delivery-idempotency-and-recovery.md) |
+| Readiness review | [Review checklist](references/review-checklist.md) |
 
 For a broker-specific task, choose one column for the broker involved. Load both only if troubleshooting requires a design or configuration decision.
 
@@ -78,8 +77,6 @@ For a broker-specific task, choose one column for the broker involved. Load both
 | RabbitMQ | [Exchanges, queues, confirms, and acknowledgements](references/rabbitmq.md) | [Queue depth, unacked messages, and dead lettering](references/rabbitmq-operations.md) |
 | RocketMQ | [Topology, message types, and consumption modes](references/rocketmq.md) | [Lag, retries, DLQ, and broker health](references/rocketmq-operations.md) |
 | Pulsar | [Topics, subscriptions, retention, and geo-replication](references/pulsar.md) | [Backlog, acknowledgements, redelivery, and storage](references/pulsar.md) |
-
-For example, Kafka consumer lag starts with Kafka operations. If the evidence points to partition skew, add Kafka design guidance. A duplicate business effect starts with idempotency even if the broker has not been selected.
 
 ## SD and SDD boundary
 

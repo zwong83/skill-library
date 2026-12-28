@@ -1,21 +1,20 @@
 ---
 name: system-design-standard
-description: Create or audit a visual-first, implementation-ready System Design set with system-level and per-feature technical diagrams, explicit data models, DDL/DML design, middleware topology/behavior, and separate backend, frontend, integration, index, and machine-readable authorities.
+description: Author or review diagram-first System Design, technical feature flows, artifact ownership and readiness.
 ---
 
 # Standard System Design
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Read required sources fully. Reconcile all approved obligations, exceptions and acceptance criteria with outputs, justified exclusions or gaps by source ID and version. Limit optional reads to the current decision.
 
 - **Required inputs:** Mode/scope and approved System Analysis for new design unless provisional work is explicitly requested; applicable SD set for review/refinement.
 - **Conditional inputs:** Decision-relevant requirements/UX/quality/operations/interface constraints and verified current-system evidence for brownfield work.
 - **Optional context:** Alternative proposals and supplementary references.
 - **Outputs:** Authoritative Index, Backend/Frontend/Integration SD and applicable versioned contract/data artifacts or findings.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply diagram-first coverage/readiness gates; preserve artifact authorities and distinguish provisional/review results from approval.
-
 
 Turn an approved System Analysis and requirements baseline into an explicit, reviewable technical design. Keep authoritative backend, frontend, and integration concerns separate so each participant loads only the context it needs.
 
@@ -55,15 +54,13 @@ For standalone design or unrestricted diagram authors, invoke `plantuml-syntax` 
 
 ## Mandatory diagram-first presentation
 
-The entire System Design set and its technical handoffs must explain the design with diagrams first; words supplement the visuals. This is a readiness requirement, not a stylistic preference.
+After title/metadata, lead each design document with its overview, the Index with an authority map, every substantive section, feature and technical handoff with its actual view. Develop diagrams before notes. Show owners, interactions, branches, success, failures and recovery. Follow with a caption, precise rules/contracts, decisions, evidence, issues and step outcomes. Preserve exact schemas, SQL, approvals and registers in their native forms. Link machine authorities.
 
-- After a title and compact identification metadata, open each design document with its context/overview diagram. Open every substantive technical section and feature block with the relevant architecture, sequence/activity, state, data, trust, topology or journey view before explanatory prose, rule tables or catalogs. Develop or confirm the view before writing its supporting explanation; iteration with authoritative contracts remains necessary.
-- Use this presentation order: diagram(s) → short caption → exact rules/constraints/contracts in compact notes or tables → decisions, evidence and open issues. Show structure, responsibility, interactions, branches and outcomes in the diagrams themselves. Do not use a generic overview, prose-only flow, diagram inventory, placeholder or decorative image as a substitute for the required technical view. Do not narrate each arrow again in prose.
-- Cover system architecture/main flow and every in-scope feature, plus applicable data/transactions, identity/access, middleware/resilience, diagnostics, frontend journeys/state, delivery/recovery and quality views. Show material success and failure/recovery paths. Brownfield current/problem and target views must be distinguishable and evidence-based. Split crowded views; do not hide missing logic in text.
-- Reuse the same maintained diagram by ID when it genuinely covers another concern. Present an embedded view or focused excerpt at that section's start and link its authoritative source; do not fork duplicate sources. Every diagram has an ID, title, scope/status, owner, source/feature/decision traceability and a legend where needed. Embed a rendered preview when available; otherwise include readable diagram source in the owning section, disclose unavailable rendering and never claim visual validation that did not run. A bare file link is not the primary explanation.
-- The Index begins with a compact document/authority navigation diagram after identification metadata, then its registers and readiness records. Metadata, approvals, coverage registers, precise rule/decision tables, OpenAPI/schema files and SQL retain their proper formats; do not force them into diagrams or remove exact specifications. Place them after the relevant visual context in human-readable design documents and link to machine-readable authorities.
-- An early UX baseline starts with the affected journey/interaction diagram and applicable layout/wireframe views before token/style notes; proposals remain labeled. Scoped reviews lead with the affected existing/annotated view or proposed fragment when explaining technical changes, not a full unrelated design. A blocker-only/status report need not invent a diagram where source evidence is missing; identify the absent view and owner instead and withhold affected design readiness.
-- Reject diagram-free substantive technical sections, text-first explanations, missing feature flows, unexplained diagram/text contradictions and unavailable required diagram content at the readiness gate. Verify presentation order, coverage, readability, source/version consistency and actual syntax/render evidence or explicit limitations. Workflow outcome records follow the design content in technical handoffs; brief baseline/status metadata may precede it.
+Require system architecture, main flow, runtime/deployment topology and every feature’s target technical flow. Include applicable data/transactions, identity, middleware/resilience, diagnostics, client journeys/state, quality and delivery/recovery views. Distinguish verified brownfield current/problem views from targets. Start early UX with journeys/interactions and applicable wireframes before styling. Label proposals.
+
+Give each diagram one maintained source, ID, title, scope/status, owner, feature/source/decision links and needed legend. Embed the rendered view or readable source, including focused excerpts on reuse. Split crowded views. Report actual syntax/render checks and limitations. Reject missing, placeholder, link-only, prose-first, unreadable, stale or contradictory views.
+
+Scoped reviews lead with the affected view, annotation or proposed fragment. For status-only blockers identify the missing view and owner and withhold readiness.
 
 ## Mandatory workflow
 

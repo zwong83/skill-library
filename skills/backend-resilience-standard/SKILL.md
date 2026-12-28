@@ -1,21 +1,20 @@
 ---
 name: backend-resilience-standard
-description: Design, implement, or review bounded failure and recovery behavior, including deadlines, timeouts, cancellation, retries, backoff, jitter, retry budgets, circuit breakers, bulkheads, concurrency limits, queues, backpressure, load shedding, rate limiting, degradation, health checks, recovery, reconciliation, and disaster objectives.
+description: Design and review bounded retries, timeouts, overload controls, degradation and recovery.
 ---
 
 # Backend Resilience Standard
 
 ## Input and output contract
 
-This summary follows the detailed workflow and linked gates below. Record source owners, locations/versions and decision status; keep unknowns explicit.
+Trace affected rules, exceptions and gaps by source ID/version and status. Read only applicable guidance.
 
 - **Required inputs:** Affected journeys/dependencies, failure domains and required service/recovery behavior.
 - **Conditional inputs:** Budgets, consistency/topology and failure evidence for affected decisions; target authorization for actual changes/runs.
 - **Optional context:** Prior incidents and alternative controls.
 - **Outputs:** Failure model, time/resource budgets, control ownership, recovery behavior and evidence/plans.
-- **Destination and consumer:** Use the workflow's existing, requested or documented default artifact/handoff location. Return results to the invoking agent or user for the identified downstream owner; this does not authorize automatic invocation or duplicate artifacts.
+- **Destination and consumer:** Caller’s assigned or default output.
 - **Completion:** Apply ten-step readiness; unresolved material budgets or failure semantics block affected readiness.
-
 
 When used by `middleware-engineering-agent`, honor its explicit skill allowlist. Cross-skill routing outside that list becomes a request for evidence or a handoff through the backend coordinator, not permission to load another skill or its references. Standalone use retains the applicable routing below.
 
@@ -38,7 +37,7 @@ Use this skill when a system depends on remote services, databases, brokers, cac
 
 ## Mandatory Workflow
 
-**Complete steps 1 through 10 in order for every resilience design, implementation, or review.** Record an outcome for every step. For an existing system, confirm applicable decisions against the approved design and current evidence. Explain each `Not applicable` outcome. Mark a step `Blocked` when a required input or decision is missing and stop dependent work.
+**Complete steps 1 through 10 in order for every resilience design, implementation, or review.** Record mode, scope and each outcome. Verify reuse against current requirements, design, dependencies and evidence. Justify `Not applicable`. Mark missing inputs or decisions `Blocked` and stop dependent work.
 
 1. Identify the affected scope and task mode. Map critical user journeys, components, dependencies, shared resources, and failure domains.
 2. Define SLOs, latency budgets, availability targets, consistency requirements, RPO, RTO, and acceptable degraded modes.
@@ -66,22 +65,20 @@ Claim implementation readiness only after all ten steps have recorded outcomes a
 
 ## Control Selection and Reference Routing
 
-For each material failure, compare plausible controls against the end-to-end time budget, correctness and safety constraints, failure domain, and recovery objectives. Choose the simplest control or combination that satisfies the requirements. An existing control can be retained when evidence shows it is sufficient. Check interactions such as retries adding load, queue wait consuming a deadline, and probes affecting recovery.
+Compare controls against deadline, correctness, safety, failure domain and recovery goals. Choose the simplest sufficient set. Check retry load, queue time and probe effects. Retain proven controls. Apply selected sections as verification criteria. Record failure, rationale, owner, triggers/limits, behavior and checks.
 
-Open the reference section that answers the current decision. Once a control is selected, follow the applicable rules in its section and use them as verification criteria. Add another section only when a separate requirement or finding calls for it. Record the failure addressed, rationale, owner, limits or triggers, behavior on activation, and how to verify the control.
-
-| Requirement or failure | Candidate to evaluate | Rules to follow when selected |
-|---|---|---|
-| Remote or blocking work can exceed its useful time | Deadlines, stage timeouts, and cancellation | [Deadlines and cancellation](references/dependency-failure-controls.md#deadlines-and-cancellation) |
-| A transient failure can be retried within budget without duplicate effects | Bounded retries with backoff and jitter | [Retries](references/dependency-failure-controls.md#retries) |
-| Sustained dependency failure needs a recovery interval and there is a safe response while calls are blocked | Circuit breaker | [Circuit breakers](references/dependency-failure-controls.md#circuit-breakers) |
-| One workload can starve another of shared resources | Separate pools, workers, or other bulkheads | [Bulkheads and resource isolation](references/dependency-failure-controls.md#bulkheads-and-resource-isolation) |
-| Finite capacity or traffic bursts threaten useful work | Bounded concurrency or queues, backpressure, admission control, or load shedding | [Overload control](references/overload-health-and-recovery.md#overload-control) |
-| Work must be limited over time or by caller, tenant, or operation | Scoped rate limits | [Rate limiting](references/overload-health-and-recovery.md#rate-limiting) |
-| A caller must distinguish failure outcomes or know whether work may have succeeded | Stable failure translation | [Failure translation](references/dependency-failure-controls.md#failure-translation) |
-| A reduced service can still meet safety and correctness requirements | Fallback or an approved degraded mode | [Degradation and fallback](references/overload-health-and-recovery.md#degradation-and-fallback) |
-| Traffic admission, startup, or process restart depends on health | Readiness, startup, or liveness probes | [Health, readiness, and liveness](references/overload-health-and-recovery.md#health-readiness-and-liveness) |
-| Partial or unknown outcomes, data loss, or infrastructure failure require recovery | Reconciliation, compensation, restore, or failover and failback | [Recovery and reconciliation](references/overload-health-and-recovery.md#recovery-and-reconciliation) |
+| Decision | Read relevant sections |
+|---|---|
+| Deadline overrun | [Deadlines and cancellation](references/dependency-failure-controls.md#deadlines-and-cancellation) |
+| Safe transient retry within budget | [Retries](references/dependency-failure-controls.md#retries) |
+| Sustained failure, safe rejection | [Circuit breakers](references/dependency-failure-controls.md#circuit-breakers) |
+| Resource starvation | [Bulkheads and resource isolation](references/dependency-failure-controls.md#bulkheads-and-resource-isolation) |
+| Bursts, queues or capacity | [Overload control](references/overload-health-and-recovery.md#overload-control) |
+| Per-caller, tenant or operation limits | [Rate limiting](references/overload-health-and-recovery.md#rate-limiting) |
+| Unknown outcome or public failure | [Failure translation](references/dependency-failure-controls.md#failure-translation) |
+| Safe reduced service | [Degradation and fallback](references/overload-health-and-recovery.md#degradation-and-fallback) |
+| Admission, startup or restart | [Health, readiness, and liveness](references/overload-health-and-recovery.md#health-readiness-and-liveness) |
+| Partial outcome, loss or outage | [Recovery and reconciliation](references/overload-health-and-recovery.md#recovery-and-reconciliation) |
 
 - Use [dependency policy](references/dependency-failure-controls.md#dependency-policy) when recording the combined policy for a dependency.
 - Use [verification scenarios](references/overload-health-and-recovery.md#verification-scenarios) for the failure paths covered by step 9.
